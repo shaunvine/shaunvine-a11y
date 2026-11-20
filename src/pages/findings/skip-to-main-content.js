@@ -27,7 +27,7 @@ const SkipToMainContentPage = () => {
                 className="finding-detail__video"
                 controls
                 preload="metadata"
-                poster="/assets/video-covers/skip-to-main-content-cover.jpg"
+                poster="/assets/video-covers/skip-to-main-content.jpg"
               >
                 <source
                   src="/assets/videos/skip-to-main-content.mp4"

@@ -92,7 +92,7 @@ const SearchPopupKeyboardSupportPage = () => {
                 className="finding-detail__video"
                 controls
                 preload="metadata"
-                poster="/assets/video-covers/search-popup.jpg"
+                poster="/assets/video-covers/search-popup-keyboard-support.jpg"
               >
                 <source
                   src="/assets/videos/search-popup.mp4"

@@ -126,7 +126,7 @@ const CustomFormValidationPage = () => {
                 className="finding-detail__video"
                 controls
                 preload="metadata"
-                poster="/assets/video-covers/form-validation-cover.jpg"
+                poster="/assets/video-covers/custom-form-validation.jpg"
               >
                 <source
                   src="/assets/videos/form-validation.mp4"

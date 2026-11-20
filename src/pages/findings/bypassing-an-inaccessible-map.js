@@ -77,7 +77,7 @@ const BypassingInaccessibleMapPage = () => {
                 className="finding-detail__video"
                 controls
                 preload="metadata"
-                poster="/assets/video-covers/bypassing-an-inaccessible-map-cover.jpg"
+                poster="/assets/video-covers/bypassing-an-inaccessible-map.jpg"
               >
                 <source
                   src="/assets/videos/bypassing-an-inaccessible-map.mp4"

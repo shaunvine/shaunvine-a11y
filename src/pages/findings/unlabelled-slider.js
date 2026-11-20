@@ -31,7 +31,7 @@ const DecadeSliderAccessibilityPage = () => {
                 controls
                 aria-describedby="slider-video-description"
                 preload="metadata"
-                poster="/assets/video-covers/decade-slider-cover.jpg"
+                poster="/assets/video-covers/unlabelled-slider.jpg"
               >
                 <source
                   src="/assets/videos/decade-slider.mp4"
