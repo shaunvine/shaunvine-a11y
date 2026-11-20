@@ -1490,34 +1490,45 @@ svg.logo {
 
 /* START Transcript */
 
+/* A 4px ink rule above, the same thick rule as the page header. */
 .finding-transcript {
   margin-top: 3rem;
-  border-top: 1px solid var(--site-border-strong);
-  padding-top: 1.5rem;
+  border-top: 4px solid var(--color-ink);
+  padding-top: 2rem;
 }
 
-.finding-transcript__toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: none;
-  border: 1px solid var(--site-border-strong);
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  color: var(--site-text);
-  font-family: inherit;
-}
-
-.finding-transcript__toggle h3 {
+/* The <h2> only carries the heading role; the button inside does the styling.
+   The h2 is not given its own size: the button's text sets it. */
+.finding-transcript__heading {
   margin: 0;
   font-size: 1rem;
-  font-weight: 600;
-  color: inherit;
 }
 
-.finding-transcript__toggle:hover h3,
-.finding-transcript__toggle:hover .finding-transcript__icon {
-  color: var(--site-text-light);
+/* Styled like the /work filter buttons: white, 2px ink border, square corners,
+   ink text (13.32:1 or better), at least 44px tall (WCAG 2.5.8). Hover is
+   mustard with ink text, 7.02:1. The open/closed state is shown by the arrow
+   and by aria-expanded, not by colour. The focus ring is the global one (dark
+   blue, 10.03:1 on cream). */
+.finding-transcript__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--site-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 0;
+  color: var(--color-ink);
+  font-family: var(--bodyFont);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.finding-transcript__toggle:hover {
+  background: var(--color-mustard);
 }
 
 .finding-transcript__icon {
@@ -1525,23 +1536,33 @@ svg.logo {
   color: inherit;
 }
 
+/* The panel: a white surface with a 4px ink border, like the project hero.
+   Ink on white is 16.0:1, dark blue links on white are 11.9:1. */
 .finding-transcript__body {
   margin-top: 1.25rem;
+  padding: 1.5rem;
+  background: var(--site-surface);
+  border: 4px solid var(--color-ink);
 }
 
 .finding-transcript__body[hidden] {
   display: none;
 }
 
+/* The same size and spacing as the article's body text */
 .finding-transcript__content {
-  font-size: 1rem;
-  line-height: 1.7;
   max-width: 70ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
   color: var(--site-text);
 }
 
 .finding-transcript__content p {
   margin-bottom: 1rem;
+}
+
+.finding-transcript__content > :last-child {
+  margin-bottom: 0;
 }
 
 /* END Transcript */
