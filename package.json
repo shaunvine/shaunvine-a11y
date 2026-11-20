@@ -8,7 +8,7 @@
     "build": "gatsby build",
     "develop": "gatsby develop",
     "covers": "node scripts/make-video-covers.js",
-    "format":"prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
+    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
     "start": "npm run develop",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
@@ -34,6 +34,7 @@
   },
   "devDependencies": {
     "@fontsource/league-spartan": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
     "gatsby-plugin-webpack-bundle-analyser-v2": "^1.1.31",
     "opentype.js": "^2.0.0",
     "prettier": "2.2.1"

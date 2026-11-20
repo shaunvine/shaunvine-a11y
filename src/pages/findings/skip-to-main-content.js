@@ -25,6 +25,8 @@ const SkipToMainContentPage = () => {
             <div className="finding-detail__video-wrapper">
               <video
                 className="finding-detail__video"
+                width="1080"
+                height="1350"
                 controls
                 preload="metadata"
                 poster="/assets/video-covers/skip-to-main-content.jpg"

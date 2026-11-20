@@ -1,9 +1,11 @@
-// Dev-only script: generates the 1280x720 poster images for the Findings videos.
+// Dev-only script: generates the poster images for the Findings videos.
 // Run with `npm run covers`. Output goes to static/assets/video-covers/<slug>.jpg.
 //
 // How it works:
-//   1. For each finding in video-covers-data.js, build an SVG (text + shape).
-//   2. sharp turns the SVG into a JPG.
+//   1. ffprobe reads each video's real width and height, so every cover is
+//      exactly the same shape as its video (the videos are not 16:9).
+//   2. For each finding in video-covers-data.js, build an SVG (text + shape).
+//   3. sharp turns the SVG into a JPG.
 //
 // Why the text is drawn as outlines (paths) and not as <text>:
 // sharp's SVG renderer ignores @font-face, so it would fall back to whatever
@@ -13,17 +15,37 @@
 
 const fs = require("fs")
 const path = require("path")
+const { execFileSync } = require("child_process")
 const sharp = require("sharp")
 const opentype = require("opentype.js")
+const ffprobe = require("ffprobe-static")
 const findings = require("./video-covers-data")
 
-const WIDTH = 1280
-const HEIGHT = 720
-const MARGIN = 96 // space left of the text
-const SHAPE_SIZE = 280
-const SHAPE_X = WIDTH - MARGIN - SHAPE_SIZE
-const TEXT_WIDTH = SHAPE_X - MARGIN - 48 // keeps a gap between text and shape
+const VIDEO_DIR = path.join(__dirname, "..", "static", "assets", "videos")
 const OUT_DIR = path.join(__dirname, "..", "static", "assets", "video-covers")
+
+// Read a video's width and height with ffprobe. If the file is flagged as
+// rotated by 90 or 270 degrees, players swap the two, so we do too.
+function videoSize(file) {
+  const out = execFileSync(
+    ffprobe.path,
+    ["-v", "error", "-select_streams", "v:0", "-show_streams", "-of", "json", file],
+    { encoding: "utf8" }
+  )
+  const stream = JSON.parse(out).streams[0]
+  const rotation = Math.abs(
+    Number(
+      (stream.tags && stream.tags.rotate) ||
+        ((stream.side_data_list || []).find(d => d.rotation !== undefined) || {}).rotation ||
+        0
+    )
+  )
+  const swap = rotation === 90 || rotation === 270
+  return {
+    width: swap ? stream.height : stream.width,
+    height: swap ? stream.width : stream.height,
+  }
+}
 
 const fontFile = weight =>
   path.join(
@@ -96,14 +118,12 @@ function commandsToD(commands) {
 }
 
 // One line of text as an SVG <path>. `y` is the baseline.
-const textPath = (text, font, size, y, fill) =>
-  `<path fill="${fill}" d="${commandsToD(font.getPath(text, MARGIN, y, size).commands)}"/>`
+const textPath = (text, font, size, x, y, fill) =>
+  `<path fill="${fill}" d="${commandsToD(font.getPath(text, x, y, size).commands)}"/>`
 
 // Bauhaus shapes, matching the finding cards in main.css.
-function shapeSvg(shape, fill) {
-  const x = SHAPE_X
-  const s = SHAPE_SIZE
-  const y = (HEIGHT - s) / 2
+// (x, y) is the top left of the shape's s x s box.
+function shapeSvg(shape, x, y, s, fill) {
   switch (shape) {
     case "circle":
       return `<circle cx="${x + s / 2}" cy="${y + s / 2}" r="${s / 2}" fill="${fill}"/>`
@@ -111,55 +131,73 @@ function shapeSvg(shape, fill) {
       return `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${fill}"/>`
     case "triangle":
       return `<polygon points="${x + s / 2},${y} ${x + s},${y + s} ${x},${y + s}" fill="${fill}"/>`
-    case "half": // flat edge at the bottom
+    case "half": // flat edge at the bottom; drawn s wide and s/2 tall
       return `<path d="M${x} ${y + s} A${s / 2} ${s / 2} 0 0 1 ${x + s} ${y + s} Z" fill="${fill}"/>`
     case "quarter": // rounded corner at the top left
-      return `<path d="M${x} ${y + s} L${x} ${y + s} A${s} ${s} 0 0 1 ${x + s} ${y} L${x + s} ${y + s} Z" fill="${fill}"/>`
+      return `<path d="M${x} ${y + s} A${s} ${s} 0 0 1 ${x + s} ${y} L${x + s} ${y + s} Z" fill="${fill}"/>`
     default:
       throw new Error(`Unknown shape: ${shape}`)
   }
 }
 
-function buildSvg(f) {
-  const label = fit(f.category, font700, 44, TEXT_WIDTH, 1)
-  const title = fit(f.title, font800, 100, TEXT_WIDTH, 2)
-  const sub = fit(f.subtitle, font700, 48, TEXT_WIDTH, 2)
+// Layout for a tall frame (W x H), as fractions of the height:
+//   - text starts at 8% and must finish above 60%,
+//   - the shape sits lower down, bottom edge at 78%,
+//   - the bottom 20% is left empty: the browser's video controls and their
+//     dark gradient cover it, so nothing important may be there.
+const TEXT_TOP = 0.08
+const TEXT_LIMIT = 0.6
+const SHAPE_BOTTOM = 0.78
+const SAFE_BOTTOM = 0.8
+
+function buildSvg(f, W, H) {
+  const margin = Math.round(W * 0.08)
+  const textWidth = W - margin * 2
+  const label = fit(f.category, font700, 44, textWidth, 1)
+  const title = fit(f.title, font800, 120, textWidth, 3)
+  const sub = fit(f.subtitle, font700, 52, textWidth, 2)
 
   const titleLead = Math.round(title.size * 1.1)
   const subLead = Math.round(sub.size * 1.2)
   const gap1 = 56 // label to title
   const gap2 = 48 // title to subtitle
 
-  // Total height of the text block, so we can centre it vertically.
-  const total =
-    label.size +
-    gap1 +
-    title.size +
-    (title.lines.length - 1) * titleLead +
-    gap2 +
-    sub.size +
-    (sub.lines.length - 1) * subLead
-  let top = Math.round((HEIGHT - total) / 2)
-
+  let top = Math.round(H * TEXT_TOP)
   const parts = []
-  // A glyph's top sits roughly 0.75 x size above its baseline in this font.
+  // A glyph's top sits roughly 0.78 x size above its baseline in this font.
   const baseline = size => Math.round(size * 0.78)
 
-  parts.push(textPath(label.lines[0], font700, label.size, top + baseline(label.size), f.fg))
+  parts.push(textPath(label.lines[0], font700, label.size, margin, top + baseline(label.size), f.fg))
   top += label.size + gap1
 
   title.lines.forEach((line, i) => {
-    parts.push(textPath(line, font800, title.size, top + baseline(title.size) + i * titleLead, f.fg))
+    parts.push(textPath(line, font800, title.size, margin, top + baseline(title.size) + i * titleLead, f.fg))
   })
   top += title.size + (title.lines.length - 1) * titleLead + gap2
 
   sub.lines.forEach((line, i) => {
-    parts.push(textPath(line, font700, sub.size, top + baseline(sub.size) + i * subLead, f.fg))
+    parts.push(textPath(line, font700, sub.size, margin, top + baseline(sub.size) + i * subLead, f.fg))
   })
+  const textBottom = top + sub.size + (sub.lines.length - 1) * subLead
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
-<rect width="${WIDTH}" height="${HEIGHT}" fill="${f.bg}"/>
-${shapeSvg(f.shape, f.fg)}
+  if (textBottom > H * TEXT_LIMIT) {
+    throw new Error(`${f.slug}: text ends at ${textBottom}px, past ${TEXT_LIMIT * 100}% of the height`)
+  }
+
+  // The shape is right-aligned and sits just above the safe-area line.
+  const shapeSize = Math.round(H * 0.17)
+  const shapeX = W - margin - shapeSize
+  const shapeY = Math.round(H * SHAPE_BOTTOM) - shapeSize
+  if (shapeY < textBottom + 40) {
+    throw new Error(`${f.slug}: shape would sit too close to the text`)
+  }
+  if (shapeY + shapeSize > H * SAFE_BOTTOM) {
+    throw new Error(`${f.slug}: shape reaches into the bottom ${(1 - SAFE_BOTTOM) * 100}%`)
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<rect width="${W}" height="${H}" fill="${f.bg}"/>
+${shapeSvg(f.shape, shapeX, shapeY, shapeSize, f.fg)}
 ${parts.join("\n")}
 </svg>`
 }
@@ -167,11 +205,12 @@ ${parts.join("\n")}
 async function main() {
   fs.mkdirSync(OUT_DIR, { recursive: true })
   for (const f of findings) {
+    const { width, height } = videoSize(path.join(VIDEO_DIR, f.video))
     const out = path.join(OUT_DIR, `${f.slug}.jpg`)
-    await sharp(Buffer.from(buildSvg(f)))
+    await sharp(Buffer.from(buildSvg(f, width, height)))
       .jpeg({ quality: 90 })
       .toFile(out)
-    console.log(`Wrote ${path.relative(process.cwd(), out)}`)
+    console.log(`Wrote ${path.relative(process.cwd(), out)} (${width}x${height}, from ${f.video})`)
   }
 }
 

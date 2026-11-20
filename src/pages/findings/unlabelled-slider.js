@@ -28,6 +28,8 @@ const DecadeSliderAccessibilityPage = () => {
             <div className="finding-detail__video-wrapper">
               <video
                 className="finding-detail__video"
+                width="1080"
+                height="1350"
                 controls
                 aria-describedby="slider-video-description"
                 preload="metadata"
