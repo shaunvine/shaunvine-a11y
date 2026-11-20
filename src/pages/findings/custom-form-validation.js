@@ -2,7 +2,7 @@ import React from "react"
 import Layout from "../../components/Layout"
 import SEOmeta from "../../components/SEOmeta"
 import Transcript from "../../components/Transcript"
-import { FaExternalLinkAlt } from "react-icons/fa"
+import ExternalLink from "../../components/ExternalLink"
 
 const transcriptContent = (
   <>
@@ -50,8 +50,8 @@ const transcriptContent = (
     </p>
 
     <p>
-      A dark-themed code card is shown, titled "contact.js — form element".
-      The form element is displayed with the <code>noValidate</code> attribute
+      A dark-themed code card is shown, titled "contact.js — form element". The
+      form element is displayed with the <code>noValidate</code> attribute
       highlighted. The voiceover states: "Step 1: Disable the browser alert.
       noValidate disables the browser alert."
     </p>
@@ -84,24 +84,14 @@ const transcriptContent = (
     </p>
     <ul>
       <li>
-        <a
-          href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html"
-          target="_blank"
-          rel="noreferrer"
-        >
-          WCAG 3.3.1 — Error Identification (Level A){" "}
-          <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-        </a>
+        <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html">
+          WCAG 3.3.1 — Error Identification (Level A)
+        </ExternalLink>
       </li>
       <li>
-        <a
-          href="https://www.w3.org/WAI/WCAG21/Understanding/error-suggestion.html"
-          target="_blank"
-          rel="noreferrer"
-        >
-          WCAG 3.3.3 — Error Suggestion (Level AA){" "}
-          <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-        </a>
+        <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/error-suggestion.html">
+          WCAG 3.3.3 — Error Suggestion (Level AA)
+        </ExternalLink>
       </li>
     </ul>
   </>
@@ -170,20 +160,24 @@ const CustomFormValidationPage = () => {
                 <ol className="finding-detail__steps">
                   <li>Tab through the form without entering any values.</li>
                   <li>Press Enter or click Submit.</li>
-                  <li>Observe whether all required field errors appear at once.</li>
+                  <li>
+                    Observe whether all required field errors appear at once.
+                  </li>
                   <li>Check whether focus moves to the first error field.</li>
-                  <li>Confirm error messages are inline and styled consistently.</li>
+                  <li>
+                    Confirm error messages are inline and styled consistently.
+                  </li>
                 </ol>
               </section>
 
               <section className="finding-detail__section">
                 <h2>The Fix</h2>
                 <p>
-                  Adding <code>noValidate</code> to the form disables the
-                  native browser alert. Custom JavaScript validation then shows
-                  all required field errors simultaneously, inline, with focus
-                  moved to the first error field. Three ARIA attributes complete
-                  the fix:
+                  Adding <code>noValidate</code> to the form disables the native
+                  browser alert. Custom JavaScript validation then shows all
+                  required field errors simultaneously, inline, with focus moved
+                  to the first error field. Three ARIA attributes complete the
+                  fix:
                 </p>
                 <ul className="finding-detail__skills">
                   <li>
@@ -205,24 +199,14 @@ const CustomFormValidationPage = () => {
                 <h2>WCAG Reference</h2>
                 <ul className="finding-detail__skills">
                   <li>
-                    <a
-                      href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      WCAG 3.3.1 — Error Identification (Level A){" "}
-                      <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-                    </a>
+                    <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html">
+                      WCAG 3.3.1 — Error Identification (Level A)
+                    </ExternalLink>
                   </li>
                   <li>
-                    <a
-                      href="https://www.w3.org/WAI/WCAG21/Understanding/error-suggestion.html"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      WCAG 3.3.3 — Error Suggestion (Level AA){" "}
-                      <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-                    </a>
+                    <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/error-suggestion.html">
+                      WCAG 3.3.3 — Error Suggestion (Level AA)
+                    </ExternalLink>
                   </li>
                 </ul>
               </section>

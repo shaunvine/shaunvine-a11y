@@ -15,7 +15,7 @@ const findings = [
   {
     slug: "unlabelled-slider",
     category: "Accessibility Quick Check",
-    title: "Fixing an Unlabelled Slider",
+    title: "Fixing an Unlabeled Slider",
     summary:
       "A review of an accessibility issue where a decade slider exposed its value but lacked an accessible name, making its purpose unclear to screen reader users.",
     image: "/assets/video-covers/decade-slider-thumbnail.jpg",

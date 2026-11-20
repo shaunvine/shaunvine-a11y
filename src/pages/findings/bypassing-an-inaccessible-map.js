@@ -2,7 +2,7 @@ import React from "react"
 import Layout from "../../components/Layout"
 import SEOmeta from "../../components/SEOmeta"
 import Transcript from "../../components/Transcript"
-import { FaExternalLinkAlt } from "react-icons/fa"
+import ExternalLink from "../../components/ExternalLink"
 
 const transcriptContent = (
   <>
@@ -38,14 +38,10 @@ const transcriptContent = (
     <p>
       When a fix isn't possible, provide an equivalent alternative. This
       approach satisfies{" "}
-      <a
-        href="https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html"
-        target="_blank"
-        rel="noreferrer"
-      >
-        WCAG 2.4.1 — Bypass Blocks (Level A){" "}
-        <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-      </a>.
+      <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html">
+        WCAG 2.4.1 — Bypass Blocks (Level A)
+      </ExternalLink>
+      .
     </p>
   </>
 )
@@ -117,7 +113,10 @@ const BypassingInaccessibleMapPage = () => {
                   <li>Use Tab to navigate into the map.</li>
                   <li>Count how many markers receive keyboard focus.</li>
                   <li>Check whether Tab skips past remaining markers.</li>
-                  <li>Confirm an accessible alternative exists to reach the same content.</li>
+                  <li>
+                    Confirm an accessible alternative exists to reach the same
+                    content.
+                  </li>
                 </ol>
               </section>
 
@@ -136,14 +135,9 @@ const BypassingInaccessibleMapPage = () => {
                 <h2>WCAG Reference</h2>
                 <ul className="finding-detail__skills">
                   <li>
-                    <a
-                      href="https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      WCAG 2.4.1 — Bypass Blocks (Level A){" "}
-                      <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-                    </a>
+                    <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html">
+                      WCAG 2.4.1 — Bypass Blocks (Level A)
+                    </ExternalLink>
                   </li>
                 </ul>
               </section>

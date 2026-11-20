@@ -29,6 +29,7 @@ const DecadeSliderAccessibilityPage = () => {
               <video
                 className="finding-detail__video"
                 controls
+                aria-describedby="slider-video-description"
                 preload="metadata"
                 poster="/assets/video-covers/decade-slider-cover.jpg"
               >

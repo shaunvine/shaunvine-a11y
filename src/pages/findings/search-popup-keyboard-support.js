@@ -2,7 +2,7 @@ import React from "react"
 import Layout from "../../components/Layout"
 import SEOmeta from "../../components/SEOmeta"
 import Transcript from "../../components/Transcript"
-import { FaExternalLinkAlt } from "react-icons/fa"
+import ExternalLink from "../../components/ExternalLink"
 
 const transcriptContent = (
   <>
@@ -18,16 +18,16 @@ const transcriptContent = (
 
     <p>
       A site's header is shown. The user tabs to the search icon and presses
-      Enter. A full-screen search popup opens. Focus lands on the Close button
-      — not the search field. The voiceover states: "I tab to the search icon
-      and press Enter. The popup opens, and focus lands on the Close button."
+      Enter. A full-screen search popup opens. Focus lands on the Close button —
+      not the search field. The voiceover states: "I tab to the search icon and
+      press Enter. The popup opens, and focus lands on the Close button."
     </p>
 
     <p>
       The user presses Tab. Focus does not move. The user presses Shift+Tab.
       Focus still does not move. The search field remains unreachable by
-      keyboard. The voiceover states: "I press Tab. Focus doesn't move.
-      Shift plus Tab — still stuck."
+      keyboard. The voiceover states: "I press Tab. Focus doesn't move. Shift
+      plus Tab — still stuck."
     </p>
 
     <p>
@@ -47,38 +47,14 @@ const transcriptContent = (
     </p>
     <ul>
       <li>
-        <a
-          href="https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html"
-          target="_blank"
-          rel="noreferrer"
-        >
-          WCAG 2.1.1 — Keyboard (Level A){" "}
-          <FaExternalLinkAlt
-            aria-label="opens in new tab"
-            style={{
-              display: "inline",
-              verticalAlign: "middle",
-              fontSize: "0.75em",
-            }}
-          />
-        </a>
+        <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html">
+          WCAG 2.1.1 — Keyboard (Level A)
+        </ExternalLink>
       </li>
       <li>
-        <a
-          href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          WAI-ARIA APG — Dialog (Modal) Pattern{" "}
-          <FaExternalLinkAlt
-            aria-label="opens in new tab"
-            style={{
-              display: "inline",
-              verticalAlign: "middle",
-              fontSize: "0.75em",
-            }}
-          />
-        </a>
+        <ExternalLink href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">
+          WAI-ARIA APG — Dialog (Modal) Pattern
+        </ExternalLink>
       </li>
     </ul>
   </>
@@ -156,7 +132,9 @@ const SearchPopupKeyboardSupportPage = () => {
                 <ol className="finding-detail__steps">
                   <li>Tab to the search icon in the header and press Enter.</li>
                   <li>Observe that focus lands on the Close button.</li>
-                  <li>Press Tab — check whether focus reaches the search field.</li>
+                  <li>
+                    Press Tab — check whether focus reaches the search field.
+                  </li>
                   <li>Press Shift+Tab — check whether focus moves at all.</li>
                   <li>
                     Confirm the search input and submit button can never receive
@@ -182,38 +160,14 @@ const SearchPopupKeyboardSupportPage = () => {
                 <h2>WCAG Reference</h2>
                 <ul className="finding-detail__skills">
                   <li>
-                    <a
-                      href="https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      WCAG 2.1.1 — Keyboard (Level A){" "}
-                      <FaExternalLinkAlt
-                        aria-label="opens in new tab"
-                        style={{
-                          display: "inline",
-                          verticalAlign: "middle",
-                          fontSize: "0.75em",
-                        }}
-                      />
-                    </a>
+                    <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html">
+                      WCAG 2.1.1 — Keyboard (Level A)
+                    </ExternalLink>
                   </li>
                   <li>
-                    <a
-                      href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      WAI-ARIA APG — Dialog (Modal) Pattern{" "}
-                      <FaExternalLinkAlt
-                        aria-label="opens in new tab"
-                        style={{
-                          display: "inline",
-                          verticalAlign: "middle",
-                          fontSize: "0.75em",
-                        }}
-                      />
-                    </a>
+                    <ExternalLink href="https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/">
+                      WAI-ARIA APG — Dialog (Modal) Pattern
+                    </ExternalLink>
                   </li>
                 </ul>
               </section>
