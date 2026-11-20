@@ -157,8 +157,12 @@ const SearchPopupKeyboardSupportPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>WCAG Reference</h2>
-                <ul className="finding-detail__skills">
+                <h2 id="wcag-reference-heading">WCAG Reference</h2>
+                <ul
+                  className="finding-detail__list"
+                  role="list"
+                  aria-labelledby="wcag-reference-heading"
+                >
                   <li>
                     <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/keyboard.html">
                       WCAG 2.1.1 — Keyboard (Level A)
@@ -173,12 +177,16 @@ const SearchPopupKeyboardSupportPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Related Skills</h2>
-                <ul className="finding-detail__skills">
-                  <li>Accessibility Testing</li>
-                  <li>Keyboard Navigation</li>
-                  <li>Screen Reader Support</li>
-                  <li>Manual QA</li>
+                <h2 id="related-skills-heading">Related Skills</h2>
+                <ul
+                  className="project-tools__list"
+                  role="list"
+                  aria-labelledby="related-skills-heading"
+                >
+                  <li className="project-tools__item">Accessibility Testing</li>
+                  <li className="project-tools__item">Keyboard Navigation</li>
+                  <li className="project-tools__item">Screen Reader Support</li>
+                  <li className="project-tools__item">Manual QA</li>
                 </ul>
               </section>
             </div>

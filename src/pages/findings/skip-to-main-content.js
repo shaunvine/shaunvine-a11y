@@ -66,12 +66,16 @@ const SkipToMainContentPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Related Skills</h2>
+                <h2 id="related-skills-heading">Related Skills</h2>
 
-                <ul className="finding-detail__skills">
-                  <li>Accessibility Testing</li>
-                  <li>Keyboard Navigation</li>
-                  <li>Manual QA</li>
+                <ul
+                  className="project-tools__list"
+                  role="list"
+                  aria-labelledby="related-skills-heading"
+                >
+                  <li className="project-tools__item">Accessibility Testing</li>
+                  <li className="project-tools__item">Keyboard Navigation</li>
+                  <li className="project-tools__item">Manual QA</li>
                 </ul>
               </section>
             </div>

@@ -159,6 +159,9 @@ html {
   /* Were used but never defined, so these rules were being ignored */
   --blade-padding-block: 4rem;
   --blade-padding-inline: 2rem;
+
+  /* Inline <code> tint on the findings pages. Ink on it is 11.61:1. */
+  --code-bg: #e6dcc8;
 }
 
 html {
@@ -1292,81 +1295,130 @@ svg.logo {
 
 /* End Experience Snapshot Section */
 
+/*#########*/
 /* Findings Detail Page */
+/*#########*/
 
+/* Mobile first: everything is stacked (video, then text) in a 46rem reading
+   column. From 75em the column widens and the video sits beside the text.
+   Breakpoints are in em so they follow the user's text size (WCAG 1.4.4). */
 .finding-detail__article {
   max-width: var(--content-max-width);
   margin: 4rem auto;
 }
 
+/* Header: the same left-aligned title style as the Work and Services pages
+   (.section-title size, ink), with a 4px ink rule underneath, the thick-rule
+   language of the approved F6 design. */
 .finding-detail__header {
-  margin: 0 auto 2rem auto;
+  margin: 0 0 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 4px solid var(--color-ink);
   text-align: left;
 }
 
+/* Category label, styled like the hero eyebrow: terracotta on cream is 4.88:1 */
 .finding-detail__category {
-  margin: 0 0 0.5rem 0;
-  font-size: var(--smallText);
-  color: var(--site-text-muted);
-  font-weight: 600;
-  letter-spacing: var(--letterSpacing);
+  margin: 0 0 0.5rem;
+  font-family: var(--headingFont);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: var(--color-terracotta);
 }
 
 .finding-detail__title {
-  color: var(--hero-h1-color);
+  font-size: var(--font-size-section-title);
+  color: var(--hero-h1-color); /* ink on cream is 13.32:1 */
+  margin-bottom: 1rem;
 }
 
 .finding-detail__summary {
   max-width: 65ch;
-  font-size: 1.125rem;
-  line-height: 1.5;
+  margin-bottom: 0;
+  font-size: var(--font-size-lead);
+  line-height: 1.6;
 }
 
 .finding-detail__transcript-link {
   display: inline-block;
-  margin-top: 0.75rem;
-  font-size: var(--smallText);
-  font-weight: 600;
-  color: var(--site-text);
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+/* Links anywhere in the article (transcript link, transcript text, WCAG
+   references): the site link style. Dark blue on cream is 10.03:1, always
+   underlined (2px, offset 3px). Hover is terracotta (4.88:1 on cream) and the
+   underline thickens, so hover is not shown by colour alone. Focus uses
+   currentColor so the ring always matches the text. */
+.finding-detail__article a {
+  color: var(--link-text);
   text-decoration: underline;
+  text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
-.finding-detail__transcript-link:hover {
-  color: var(--site-text-dark);
+.finding-detail__article a:hover {
+  color: var(--link-hover-text);
+  text-decoration-thickness: 4px;
 }
 
+.finding-detail__article a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* minmax(0, 1fr): a plain 1fr column will not shrink below its widest content,
+   which would push the page wider on small screens (WCAG 1.4.10). */
 .finding-detail__layout {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
   align-items: start;
 }
 
 .finding-detail__video-wrapper {
+  min-width: 0;
   margin: 0;
-  background: var(--blade-light-bg);
-  border: var(--blade-light-border);
-  border-radius: var(--borderRadius);
-  padding: 1rem;
 }
 
+/* The video fills its column. The 4px ink border matches the project image
+   frame. The browser draws the controls inside the <video> element, and that
+   element is what takes keyboard focus, so the focus ring goes on it: dark
+   blue is 10.03:1 on cream, and the 3px offset puts the ring outside the ink
+   border so the two never merge. There is no autoplay attribute, and the
+   video must stay that way (WCAG 1.4.2). */
 .finding-detail__video {
-  width: 100%;
   display: block;
-  border-radius: var(--borderRadius);
+  width: 100%;
+  height: auto;
+  background: var(--color-ink);
+  border: 4px solid var(--color-ink);
+}
+
+.finding-detail__video:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
 }
 
 .finding-detail__content {
   min-width: 0;
 }
 
+/* Clear gap between sections. The global `section` rule sets 4rem, so this
+   overrides it with a tighter 2.5rem. */
 .finding-detail__section {
   margin-bottom: 2.5rem;
 }
 
+.finding-detail__section:last-child {
+  margin-bottom: 0;
+}
+
 .finding-detail__section h2 {
   margin-bottom: 0.75rem;
+  font-size: var(--font-size-h3);
 }
 
 .finding-detail__section p {
@@ -1382,35 +1434,51 @@ svg.logo {
 
 .finding-detail__steps li {
   margin-bottom: 0.5rem;
+  font-size: 1.125rem;
   line-height: 1.5;
 }
 
-.finding-detail__skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  list-style: none;
-  padding: 0;
+/* Inline code: monospace on a subtle warm tint. Ink on #e6dcc8 is 11.61:1 and
+   dark blue (in a link) on it is 8.75:1. overflow-wrap lets a long attribute
+   name break instead of running off a 320px screen. */
+.finding-detail__article code {
+  padding: 0.1em 0.35em;
+  background: var(--code-bg);
+  color: var(--color-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+    "Liberation Mono", monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+/* "Related Skills" reuses .project-tools__list / __item (the "Built with"
+   pattern) in the markup, so there is no skills CSS here. */
+
+/* Plain bulleted lists: "WCAG Reference" (links, not tags) and the ARIA
+   attribute list in "The Fix". */
+.finding-detail__list {
   margin: 0;
+  padding-left: 1.5rem;
 }
 
-.finding-detail__skills li {
-  border: 1px solid var(--site-border-strong);
-  border-radius: 999px;
-  padding: 0.35rem 0.75rem;
-  background: var(--blade-light-bg);
-  color: var(--site-text-muted);
-  font-size: var(--smallText);
-  font-weight: 600;
+.finding-detail__list li {
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-@media (min-width: 900px) {
+/* Wide screens (75em and up): video and text side by side. At 75em the page is
+   about 1080px wide, so each column is about 516px: a comfortable line length
+   for the text (roughly 55 characters) and a video that is still large. The
+   video stays in view while the text scrolls. */
+@media (min-width: 75em) {
   .finding-detail__article {
     max-width: var(--page-max-width);
   }
 
   .finding-detail__layout {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 3rem;
   }
 

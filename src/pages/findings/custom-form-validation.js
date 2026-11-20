@@ -179,7 +179,7 @@ const CustomFormValidationPage = () => {
                   to the first error field. Three ARIA attributes complete the
                   fix:
                 </p>
-                <ul className="finding-detail__skills">
+                <ul className="finding-detail__list">
                   <li>
                     <code>aria-invalid</code> — marks the field as failed
                   </li>
@@ -196,8 +196,12 @@ const CustomFormValidationPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>WCAG Reference</h2>
-                <ul className="finding-detail__skills">
+                <h2 id="wcag-reference-heading">WCAG Reference</h2>
+                <ul
+                  className="finding-detail__list"
+                  role="list"
+                  aria-labelledby="wcag-reference-heading"
+                >
                   <li>
                     <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html">
                       WCAG 3.3.1 — Error Identification (Level A)
@@ -212,12 +216,18 @@ const CustomFormValidationPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Related Skills</h2>
-                <ul className="finding-detail__skills">
-                  <li>Accessibility Testing</li>
-                  <li>Custom JavaScript Validation</li>
-                  <li>ARIA Attributes</li>
-                  <li>Keyboard Navigation</li>
+                <h2 id="related-skills-heading">Related Skills</h2>
+                <ul
+                  className="project-tools__list"
+                  role="list"
+                  aria-labelledby="related-skills-heading"
+                >
+                  <li className="project-tools__item">Accessibility Testing</li>
+                  <li className="project-tools__item">
+                    Custom JavaScript Validation
+                  </li>
+                  <li className="project-tools__item">ARIA Attributes</li>
+                  <li className="project-tools__item">Keyboard Navigation</li>
                 </ul>
               </section>
             </div>
