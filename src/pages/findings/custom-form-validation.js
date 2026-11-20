@@ -116,7 +116,7 @@ const CustomFormValidationPage = () => {
             </p>
 
             <a href="#transcript" className="finding-detail__transcript-link">
-              Read the full transcript ↓
+              Read the full transcript <span aria-hidden="true">↓</span>
             </a>
           </header>
 
@@ -138,7 +138,7 @@ const CustomFormValidationPage = () => {
 
             <div className="finding-detail__content">
               <section className="finding-detail__section">
-                <h2>What Is It?</h2>
+                <h2>What is it?</h2>
                 <p>
                   Native browser form validation shows one alert at a time on
                   submit, with no styling, no focus management, and no way to
@@ -147,7 +147,7 @@ const CustomFormValidationPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Why It Matters</h2>
+                <h2>Why it matters</h2>
                 <p>
                   Keyboard users depend on consistent focus management and
                   inline error messages to understand what went wrong and where
@@ -156,7 +156,7 @@ const CustomFormValidationPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>How To Test</h2>
+                <h2>How to test</h2>
                 <ol className="finding-detail__steps">
                   <li>Tab through the form without entering any values.</li>
                   <li>Press Enter or click Submit.</li>
@@ -171,7 +171,7 @@ const CustomFormValidationPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>The Fix</h2>
+                <h2>The fix</h2>
                 <p>
                   Adding <code>noValidate</code> to the form disables the native
                   browser alert. Custom JavaScript validation then shows all
@@ -196,7 +196,7 @@ const CustomFormValidationPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2 id="wcag-reference-heading">WCAG Reference</h2>
+                <h2 id="wcag-reference-heading">WCAG reference</h2>
                 <ul
                   className="finding-detail__list"
                   role="list"
@@ -216,7 +216,7 @@ const CustomFormValidationPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2 id="related-skills-heading">Related Skills</h2>
+                <h2 id="related-skills-heading">Related skills</h2>
                 <ul
                   className="project-tools__list"
                   role="list"

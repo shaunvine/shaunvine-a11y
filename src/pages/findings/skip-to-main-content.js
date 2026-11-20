@@ -39,7 +39,7 @@ const SkipToMainContentPage = () => {
 
             <div className="finding-detail__content">
               <section className="finding-detail__section">
-                <h2>What Is It?</h2>
+                <h2>What is it?</h2>
                 <p>
                   A skip link allows keyboard users to bypass repetitive
                   navigation and jump directly to the main content.
@@ -47,7 +47,7 @@ const SkipToMainContentPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Why It Matters</h2>
+                <h2>Why it matters</h2>
                 <p>
                   Without a skip link, keyboard users may need to tab through
                   every navigation item on each page.
@@ -55,7 +55,7 @@ const SkipToMainContentPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>How To Test</h2>
+                <h2>How to test</h2>
                 <ol className="finding-detail__steps">
                   <li>Load the page.</li>
                   <li>Press Tab.</li>
@@ -66,7 +66,7 @@ const SkipToMainContentPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2 id="related-skills-heading">Related Skills</h2>
+                <h2 id="related-skills-heading">Related skills</h2>
 
                 <ul
                   className="project-tools__list"

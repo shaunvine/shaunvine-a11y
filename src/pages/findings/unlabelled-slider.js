@@ -49,7 +49,7 @@ const DecadeSliderAccessibilityPage = () => {
 
             <div className="finding-detail__content">
               <section className="finding-detail__section">
-                <h2>What Is It?</h2>
+                <h2>What is it?</h2>
                 <p>
                   The decade slider already exposed its current value using
                   aria-valuetext, but it was missing an accessible name.
@@ -57,7 +57,7 @@ const DecadeSliderAccessibilityPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Why It Matters</h2>
+                <h2>Why it matters</h2>
                 <p>
                   Without an accessible name, assistive technologies can
                   identify the selected decade but not the purpose of the
@@ -66,7 +66,7 @@ const DecadeSliderAccessibilityPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>How To Test</h2>
+                <h2>How to test</h2>
                 <ol className="finding-detail__steps">
                   <li>Load the page.</li>
                   <li>Run Lighthouse or Axe.</li>
@@ -86,7 +86,7 @@ const DecadeSliderAccessibilityPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2 id="related-skills-heading">Related Skills</h2>
+                <h2 id="related-skills-heading">Related skills</h2>
 
                 <ul
                   className="project-tools__list"

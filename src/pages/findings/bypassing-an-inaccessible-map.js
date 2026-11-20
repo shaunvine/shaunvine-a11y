@@ -67,7 +67,7 @@ const BypassingInaccessibleMapPage = () => {
             </p>
 
             <a href="#transcript" className="finding-detail__transcript-link">
-              Read the full transcript ↓
+              Read the full transcript <span aria-hidden="true">↓</span>
             </a>
           </header>
 
@@ -89,7 +89,7 @@ const BypassingInaccessibleMapPage = () => {
 
             <div className="finding-detail__content">
               <section className="finding-detail__section">
-                <h2>What Is It?</h2>
+                <h2>What is it?</h2>
                 <p>
                   Google Maps markers are not fully keyboard accessible — Tab
                   reaches one marker, then skips to the fullscreen button,
@@ -98,7 +98,7 @@ const BypassingInaccessibleMapPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Why It Matters</h2>
+                <h2>Why it matters</h2>
                 <p>
                   Keyboard users cannot access the same content as mouse users,
                   leaving the majority of map markers — and the results behind
@@ -107,7 +107,7 @@ const BypassingInaccessibleMapPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>How To Test</h2>
+                <h2>How to test</h2>
                 <ol className="finding-detail__steps">
                   <li>Load the page.</li>
                   <li>Use Tab to navigate into the map.</li>
@@ -121,7 +121,7 @@ const BypassingInaccessibleMapPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>The Fix</h2>
+                <h2>The fix</h2>
                 <p>
                   When a third-party component cannot be made fully accessible,
                   provide an equivalent alternative. Here, a "Go to Results"
@@ -132,7 +132,7 @@ const BypassingInaccessibleMapPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2 id="wcag-reference-heading">WCAG Reference</h2>
+                <h2 id="wcag-reference-heading">WCAG reference</h2>
                 <ul
                   className="finding-detail__list"
                   role="list"
@@ -147,7 +147,7 @@ const BypassingInaccessibleMapPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2 id="related-skills-heading">Related Skills</h2>
+                <h2 id="related-skills-heading">Related skills</h2>
 
                 <ul
                   className="project-tools__list"

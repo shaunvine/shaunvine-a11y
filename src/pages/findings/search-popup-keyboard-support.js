@@ -82,7 +82,7 @@ const SearchPopupKeyboardSupportPage = () => {
             </p>
 
             <a href="#transcript" className="finding-detail__transcript-link">
-              Read the full transcript ↓
+              Read the full transcript <span aria-hidden="true">↓</span>
             </a>
           </header>
 
@@ -104,7 +104,7 @@ const SearchPopupKeyboardSupportPage = () => {
 
             <div className="finding-detail__content">
               <section className="finding-detail__section">
-                <h2>What Is It?</h2>
+                <h2>What is it?</h2>
                 <p>
                   A full-screen search popup opens by keyboard and places focus
                   on its Close button. Pressing Tab or Shift+Tab never moves
@@ -117,7 +117,7 @@ const SearchPopupKeyboardSupportPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Why It Matters</h2>
+                <h2>Why it matters</h2>
                 <p>
                   Keyboard-only users — including many people with motor
                   disabilities and screen reader users — can never type or
@@ -128,7 +128,7 @@ const SearchPopupKeyboardSupportPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>How To Test</h2>
+                <h2>How to test</h2>
                 <ol className="finding-detail__steps">
                   <li>Tab to the search icon in the header and press Enter.</li>
                   <li>Observe that focus lands on the Close button.</li>
@@ -144,7 +144,7 @@ const SearchPopupKeyboardSupportPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>The Fix</h2>
+                <h2>The fix</h2>
                 <p>
                   Give the popup <code>role="dialog"</code> with an accessible
                   name, and move focus to the search input when it opens. Ensure
@@ -157,7 +157,7 @@ const SearchPopupKeyboardSupportPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2 id="wcag-reference-heading">WCAG Reference</h2>
+                <h2 id="wcag-reference-heading">WCAG reference</h2>
                 <ul
                   className="finding-detail__list"
                   role="list"
@@ -177,7 +177,7 @@ const SearchPopupKeyboardSupportPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2 id="related-skills-heading">Related Skills</h2>
+                <h2 id="related-skills-heading">Related skills</h2>
                 <ul
                   className="project-tools__list"
                   role="list"

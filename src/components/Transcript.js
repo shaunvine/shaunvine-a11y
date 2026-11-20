@@ -53,7 +53,7 @@ const Transcript = ({ transcript }) => {
           aria-controls="transcript-body"
           onClick={() => setIsOpen(prev => !prev)}
         >
-          Full Transcript
+          Full transcript
           <span className="finding-transcript__icon" aria-hidden="true">
             {isOpen ? "▲" : "▼"}
           </span>
