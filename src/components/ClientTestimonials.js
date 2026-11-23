@@ -30,7 +30,7 @@ const ClientTestimonials = () => {
             id="client-testimonials-heading"
             className="section-title section-title-testimonials"
           >
-            Client Feedback
+            Client feedback
           </h2>
         </div>
 

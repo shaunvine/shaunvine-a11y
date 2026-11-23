@@ -1265,36 +1265,6 @@ svg.logo {
 
 /* End Accessibility Findings PAGE */
 
-/* Start Experience Snapshot Section */
-
-.experience-snapshot {
-  margin: 4rem auto;
-  padding: var(--blade-padding-block) var(--blade-padding-inline);
-}
-
-.experience-snapshot__list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  max-width: var(--page-max-width);
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-
-.experience-snapshot__item {
-  border: 1px solid var(--site-border-strong);
-  border-radius: 999px;
-  padding: 0.5rem 0.9rem;
-  background: var(--blade-light-bg);
-  color: var(--site-text-muted);
-  font-size: var(--smallText);
-  font-weight: 600;
-}
-
-/* End Experience Snapshot Section */
-
 /*#########*/
 /* Findings Detail Page */
 /*#########*/

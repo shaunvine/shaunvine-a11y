@@ -2,7 +2,7 @@ import React from "react"
 import SEOmeta from "../components/SEOmeta"
 import Layout from "../components/Layout"
 import { StaticImage } from "gatsby-plugin-image"
-import ClientTestimonils from "../components/ClientTestimonials"
+import ClientTestimonials from "../components/ClientTestimonials"
 import OutdoorImages from "../components/OutdoorImages"
 import Skills from "../components/Skills"
 
@@ -12,7 +12,7 @@ const About = () => {
       <div className="page about-page-redesign">
         <section className="about-intro">
           <div className="about-intro__content">
-            <p className="about-intro__eyebrow">About My Work</p>
+            <p className="about-intro__eyebrow">About my work</p>
 
             <h1 className="about-intro__title">
               Creative Technologist
@@ -58,7 +58,7 @@ const About = () => {
 
           <div className="about-experience__grid">
             <article className="about-experience__card">
-              <h3>Professional Experience</h3>
+              <h3>Professional experience</h3>
 
               <ul>
                 <li>TenGun Design — Content Engineer | QA Specialist</li>
@@ -72,7 +72,7 @@ const About = () => {
 
         <Skills />
 
-        <ClientTestimonils />
+        <ClientTestimonials />
 
         <section>
           <OutdoorImages />
@@ -88,7 +88,7 @@ export const Head = ({ location }) => (
   <SEOmeta
     title="About Shaun Vine | Creative Technologist"
     description="Creative Technologist with 8+ years of experience in accessibility, manual QA, CMS implementation, and web design. Working remotely with teams across the US and beyond."
-    image="/assets/images/services/shaun-vine-portfolio.jpg"
+    image="/assets/images/shaun-vine-portfolio.jpg"
     pathname={location?.pathname || "/about"}
     includeJsonLd={false}
   />
