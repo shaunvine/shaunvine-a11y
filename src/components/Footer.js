@@ -25,6 +25,10 @@ const Footer = () => {
             <Link to="/contact" className="footer-social__link">
               <span>Contact</span>
             </Link>
+            {/* The only link to the blog on the site (not in the main nav). */}
+            <Link to="/blog" className="footer-social__link">
+              <span>Blog</span>
+            </Link>
           </div>
         </div>
         <p className="footer-text">

@@ -53,6 +53,13 @@ require("dotenv").config({
               : "cdn.contentful.com",
         },
       },
-      `gatsby-plugin-sitemap`,
+      {
+        resolve: `gatsby-plugin-sitemap`,
+        options: {
+          // The blog is for friends and family: keep it out of the sitemap.
+          // Matching uses minimatch globs, so "/blog/*" covers every post.
+          excludes: [`/blog`, `/blog/*`],
+        },
+      },
     ],
   })
