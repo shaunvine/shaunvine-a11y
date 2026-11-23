@@ -135,7 +135,13 @@ const BlogPostTemplate = ({ data }) => {
 
           {coverImage && (
             <figure className="blog-post__cover">
-              <GatsbyImage image={coverImage} alt={post.coverImageAlt || ""} />
+              <GatsbyImage
+                image={coverImage}
+                alt={post.coverImageAlt || ""}
+                className="blog-post__cover-image"
+                objectFit="cover"
+                objectPosition="center"
+              />
             </figure>
           )}
 
@@ -189,12 +195,7 @@ export const query = graphql`
         excerpt
       }
       coverImage {
-        gatsbyImageData(
-          layout: CONSTRAINED
-          width: 1200
-          aspectRatio: 2.3333
-          placeholder: DOMINANT_COLOR
-        )
+        gatsbyImageData(layout: FULL_WIDTH, placeholder: DOMINANT_COLOR)
       }
       body {
         raw

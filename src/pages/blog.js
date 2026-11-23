@@ -106,6 +106,8 @@ const Blog = ({ data }) => {
                             image={image}
                             alt={post.coverImageAlt || ""}
                             className="blog-card__image"
+                            objectFit="cover"
+                            objectPosition="center"
                           />
                         )}
                         <div className="blog-card__body">
@@ -167,9 +169,8 @@ export const query = graphql`
         }
         coverImage {
           gatsbyImageData(
-            layout: CONSTRAINED
-            width: 800
-            aspectRatio: 1.7778
+            layout: FULL_WIDTH
+            breakpoints: [400, 800, 1200]
             placeholder: DOMINANT_COLOR
           )
         }
