@@ -3414,3 +3414,289 @@ ul.pricing-service-includes-list {
   vertical-align: -0.05em;
   flex-shrink: 0;
 }
+
+/*#########*/
+/* Blog index (/blog) */
+/*#########*/
+
+/* The blog is not in the main navigation (footer link only), so this page
+   has its own header with the title and an intro line. */
+.blog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.blog-header__text {
+  max-width: 40rem;
+}
+
+.blog-header__text .section-title {
+  margin-bottom: 1rem;
+}
+
+/* Muted on cream is 7.91:1 */
+.blog-header__intro {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--color-muted);
+}
+
+/* Decorative shapes (aria-hidden in the markup). Sizes are in rem so they
+   scale with text size and never look out of proportion. */
+.blog-header__shapes {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.blog-shape {
+  display: block;
+}
+
+.blog-shape--arch {
+  width: 3rem;
+  height: 1.5rem;
+  border-radius: 999px 999px 0 0;
+  background: var(--color-blue);
+}
+
+.blog-shape--circle {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-mustard);
+}
+
+.blog-shape--square {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--color-terracotta);
+}
+
+/* Category filter: a white band between two 4px ink rules. */
+.blog-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 1.25rem 1rem;
+  margin-bottom: 2rem;
+  background: var(--site-surface);
+  border-top: 4px solid var(--color-ink);
+  border-bottom: 4px solid var(--color-ink);
+}
+
+.blog-filter__heading {
+  margin: 0;
+  font-family: var(--bodyFont);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.blog-filter__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Real buttons, at least 44px tall (WCAG 2.5.8). Not pressed: ink on cream,
+   13.32:1. Pressed: cream on ink, the same 13.32:1, so the state is shown by
+   more than a border and is also announced through aria-pressed. */
+.blog-filter__button {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--color-cream);
+  border: 3px solid var(--color-ink);
+  cursor: pointer;
+}
+
+.blog-filter__button[aria-pressed="true"] {
+  color: var(--color-cream);
+  background: var(--color-ink);
+}
+
+.blog-filter__button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* Muted on cream is 7.91:1 */
+.blog-status {
+  margin: 0 0 1.5rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+/* Cards: 1 column by default, 2 from 48em. Em breakpoints follow the user's
+   text size (WCAG 1.4.4, 1.4.10). The count of posts changes over time, so a
+   last card on its own is normal for a blog (unlike the fixed four-card
+   grids). minmax(0, 1fr) lets a column shrink instead of widening the page. */
+.blog-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin: 0 0 4rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48em) {
+  .blog-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* F6 card, the same as the Work cards: white surface, 4px ink border, square
+   corners. Ink on white is 15.80:1. */
+.blog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: var(--color-ink);
+  background: var(--site-surface);
+  border: 4px solid var(--color-ink);
+}
+
+/* The hard ink shadow is not movement, so it applies for everyone. The card
+   gets it on :focus-within too, so keyboard users see the same cue. */
+.blog-card:hover,
+.blog-card:focus-within {
+  box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blog-card {
+    transition: var(--transition);
+  }
+
+  .blog-card:hover,
+  .blog-card:focus-within {
+    transform: translateY(-2px);
+  }
+}
+
+.blog-card__image {
+  display: block;
+  width: 100%;
+  border-bottom: 4px solid var(--color-ink);
+}
+
+.blog-card__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.blog-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-muted); /* muted on white is 9.38:1 */
+}
+
+.blog-chip {
+  padding: 0.25rem 0.625rem;
+  color: var(--color-ink);
+  background: var(--color-sage);
+}
+
+/* Approved pairings only: cream on dark blue 10.03:1, ink on sage 7.15:1,
+   ink on mustard 7.02:1, ink on pink 8.92:1. */
+.blog-chip--travel {
+  color: var(--color-cream);
+  background: var(--color-blue);
+}
+
+.blog-chip--surf {
+  color: var(--color-ink);
+  background: var(--color-sage);
+}
+
+.blog-chip--work {
+  color: var(--color-ink);
+  background: var(--color-mustard);
+}
+
+.blog-chip--life {
+  color: var(--color-ink);
+  background: var(--color-pink);
+}
+
+.blog-card__title {
+  margin: 0;
+  font-family: var(--headingFont);
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1.15;
+  overflow-wrap: break-word; /* a long title can never run out of its card */
+}
+
+/* The title link is stretched over the whole card with ::after, so the card
+   is one big click target but screen readers still meet one link per post,
+   named by the title. Underlined like every other link. */
+.blog-card__link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.blog-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.blog-card:hover .blog-card__link {
+  text-decoration-thickness: 4px;
+}
+
+.blog-card__link:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.blog-card__excerpt {
+  margin: 0;
+  color: var(--color-muted); /* 9.38:1 on white */
+}
+
+/* Shown when no posts are published at all. */
+.blog-empty {
+  max-width: 36rem;
+  margin-bottom: 4rem;
+  padding: 2rem;
+  background: var(--site-surface);
+  border: 4px solid var(--color-ink);
+}
+
+.blog-empty__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--headingFont);
+  font-weight: 800;
+  font-size: 1.5rem;
+}
+
+.blog-empty p:last-child {
+  margin-bottom: 0;
+}
+
+/* End Blog index */

@@ -21,6 +21,7 @@ const SEOmeta = ({
   pathname = "/",
   lang = "en",
   includeJsonLd = false,
+  noindex = false,
 }) => {
   const { site } = useStaticQuery(query)
 
@@ -81,6 +82,9 @@ const SEOmeta = ({
 
       {metaDescription && <meta name="description" content={metaDescription} />}
       <link rel="canonical" href={canonicalUrl} />
+      {/* The blog is for friends and family: ask search engines to skip it.
+          This only asks politely; anyone with the link can still read it. */}
+      {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       <meta property="og:title" content={pageTitle} />
       {metaDescription && (
