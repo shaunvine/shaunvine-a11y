@@ -2,20 +2,11 @@ import React from "react"
 import { Link } from "gatsby"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 import slugify from "slugify"
-import { getGridClasses } from "../utils/gridColumns"
 
-// maxColumns is the widest grid allowed from 75em: 3 beside the Work page
-// sidebar, 4 where the grid has the full page width (homepage).
-const ProjectsList = ({
-  projects = [],
-  selectedTag,
-  className = "",
-  maxColumns = 3,
-}) => {
-  const gridClasses = getGridClasses(projects.length, maxColumns)
-
+// The cards only. Each page sets its own column layout through className.
+const ProjectsList = ({ projects = [], selectedTag, className = "" }) => {
   return (
-    <div className={`projects-list ${gridClasses} ${className}`.trim()}>
+    <div className={`projects-list ${className}`.trim()}>
       {projects.map(project => {
         const { id, title, image, imageAltText } = project
         const pathToImage = getImage(image)

@@ -2667,9 +2667,11 @@ a.react {
    WORK / PORTFOLIO PAGE
    ============================================================ */
 
+/* minmax(0, 1fr) lets the columns shrink below their longest word, so large
+   text wraps instead of pushing the page sideways at 320px (WCAG 1.4.10). */
 .portfolio-layout {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   margin: 2rem 0;
 }
@@ -2757,51 +2759,32 @@ a.react {
 
 @media (min-width: 62em) {
   .portfolio-layout {
-    grid-template-columns: 13rem 1fr;
+    grid-template-columns: 13rem minmax(0, 1fr);
     align-items: start;
   }
 }
 
-/* Project grid, shared by the Work page and homepage Selected work.
-   Mobile first, em breakpoints so it follows the user's text size (WCAG 1.4.4,
-   1.4.10): 1 column by default, 2 from 48em, 3 or 4 from 75em. ProjectsList.js
-   adds one --md-N and one --lg-N class, chosen from the number of cards so the
-   last row is never a single orphan (never auto-fill, which gave 3+1).
-   minmax(0, 1fr) lets a column shrink instead of pushing the page wider. */
+/* Project grid base, shared by the Work page and homepage Selected work. Each
+   sets its own column counts. minmax(0, 1fr) lets a column shrink instead of
+   pushing the page wider. */
 .projects-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
 }
 
-/* A single column is capped so one card doesn't stretch across the page. */
-.projects-list--md-1 {
-  max-width: 36rem;
-}
-
+/* Work page: a fixed column count, so cards keep their size when a filter
+   changes how many are showing. A short last row is expected. Mobile first, em
+   breakpoints so it follows the user's text size (WCAG 1.4.4, 1.4.10). */
 @media (min-width: 48em) {
-  .projects-list--md-2 {
+  .projects-list--work {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 75em) {
-  .projects-list--lg-1 {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .projects-list--lg-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .projects-list--lg-3 {
+  .projects-list--work {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .projects-list--lg-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  /* Only a lone card stays capped at this width. */
-  .projects-list--md-1:not(.projects-list--lg-1) {
-    max-width: none;
   }
 }
 
@@ -2853,6 +2836,22 @@ a.react {
   border-bottom: 4px solid var(--color-ink);
 }
 
+/* Work page: one 4 / 3 crop at every column count. content-box applies the
+   ratio to the photo itself, not including the 4px rule under it. */
+.projects-list--work .project-img {
+  box-sizing: content-box;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+
+/* gatsby-plugin-image adds an invisible "sizer" that forces the photo's own
+   shape. Hidden so the aspect-ratio above sets the frame height. */
+.projects-list--work
+  .project-img
+  > div[aria-hidden="true"]:not([data-placeholder-image]) {
+  display: none;
+}
+
 .project-title {
   display: block;
   padding: 1rem;
@@ -2875,12 +2874,44 @@ a.react {
 /* Selected work (homepage) */
 /*#########*/
 
-/* Cards and grid come from the shared project grid above (ProjectsList.js,
-   maxColumns={4}). Only the spacing is specific to this section; a capped
-   single column is centered under the heading. */
+/* Cards come from the shared project grid above (ProjectsList.js). The column
+   classes are chosen from the number of cards (gridColumns.js) so the last row
+   is never a single orphan: 1 column by default, 2 from 48em, up to 4 from
+   75em. A capped single column is centered under the heading. */
 .selected-work__grid {
   gap: 1.5rem;
   margin-inline: auto;
+}
+
+/* A single column is capped so one card doesn't stretch across the page. */
+.projects-list--md-1 {
+  max-width: 36rem;
+}
+
+@media (min-width: 48em) {
+  .projects-list--md-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 75em) {
+  .projects-list--lg-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .projects-list--lg-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .projects-list--lg-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .projects-list--lg-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Only a lone card stays capped at this width. */
+  .projects-list--md-1:not(.projects-list--lg-1) {
+    max-width: none;
+  }
 }
 
 .selected-work__more {

@@ -8,18 +8,13 @@ const pickColumns = (count, allowed) => {
   )
 }
 
-// Returns the two classes that main.css uses ("Project grid" section):
-// --md-N applies from 48em, --lg-N from 75em. maxColumns is the widest grid
-// allowed from 75em: 3 beside the Work page sidebar, 4 at full page width.
-export const getGridClasses = (count, maxColumns = 3) => {
+// For the homepage Selected work grid. Returns the two classes that main.css
+// uses ("Selected work" section): --md-N applies from 48em, --lg-N from 75em.
+export const getGridClasses = count => {
   // From 48em: 2 columns, or 1 if 2 would leave an orphan (3, 5, 7 cards).
   const midColumns = pickColumns(count, [2]) ?? 1
   // From 75em: the widest allowed count that leaves no orphan. If none does,
   // take the widest that fits rather than dropping to one column.
-  const largeAllowed = [4, 3, 2].filter(c => c <= maxColumns)
-  const largeColumns =
-    pickColumns(count, largeAllowed) ??
-    largeAllowed.find(c => c <= count) ??
-    1
+  const largeColumns = pickColumns(count, [4, 3, 2]) ?? 1
   return `projects-list--md-${midColumns} projects-list--lg-${largeColumns}`
 }
