@@ -26,10 +26,7 @@ const ClientTestimonials = () => {
     >
       <div className="client-testimonials__container">
         <div className="section-header section-header--center">
-          <h2
-            id="client-testimonials-heading"
-            className="section-title section-title-testimonials"
-          >
+          <h2 id="client-testimonials-heading" className="section-title">
             Client feedback
           </h2>
         </div>

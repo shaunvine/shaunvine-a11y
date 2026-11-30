@@ -1104,10 +1104,6 @@ svg.logo {
   text-align: center;
 }
 
-.section-title-testimonials {
-  color: var(--site-text-light);
-}
-
 .section-intro {
   max-width: 70ch;
   margin: 0 auto;
@@ -2035,84 +2031,157 @@ a.react {
 }
 /* End Contact Page */
 
-/* Start About Page */
+/*#########*/
+/* About page: intro and experience */
+/*#########*/
 
+/* Inherited by every section on the page: with very large text on a narrow
+   screen, a long word wraps instead of running off the edge (WCAG 1.4.4,
+   1.4.10). */
+.about-page-redesign {
+  overflow-wrap: break-word;
+}
+
+/* The vw caps below only apply with very large text on a narrow screen, so a
+   long word such as "Experience" fits instead of splitting mid-letter. At the
+   default text size nothing changes. */
+.about-page-redesign .section-title {
+  font-size: min(var(--font-size-section-title), 15vw);
+}
+
+/* Stacked, text then photo (the DOM order). Side by side from 62em. */
 .about-intro {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
-  background: var(--blade-light-bg);
-  border: var(--blade-light-border);
-  border-radius: var(--borderRadius);
-  padding: 1.5rem;
-  margin: 4rem auto;
+  margin: 0 0 4rem;
 }
 
+/* Terracotta on cream is 4.88:1 */
 .about-intro__eyebrow {
-  margin: 0 0 0.5rem 0;
-  font-size: var(--smallText);
-  color: var(--site-text-muted);
-  font-weight: 600;
-  letter-spacing: var(--letterSpacing);
+  margin: 0 0 0.75rem;
+  font-family: var(--headingFont);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: var(--color-terracotta);
 }
 
+/* Ink on cream is 13.32:1. The rem part of the size follows the user's text
+   setting; the vw cap keeps "Technologist" on one line. */
 .about-intro__title {
-  color: var(--hero-h1-color);
+  font-size: min(clamp(2rem, 1rem + 4.5vw, 4.5rem), 13vw);
+  line-height: 1.05;
 }
 
-.about-intro__content p {
-  font-size: 1.125rem;
-  line-height: 1.6;
+.about-intro__content p:not(.about-intro__eyebrow) {
+  max-width: 36rem;
+  font-size: 1.2rem;
+  line-height: 1.65;
 }
 
 .about-intro__image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  max-width: 36rem;
+}
+
+/* The same 4px ink frame as the cards. No shadow. The photo keeps its own
+   aspect ratio: max-width is the 1000px source plus the border, so the frame
+   never grows wider than the photo can. */
+.about-img {
+  display: block;
+  width: 100%;
+  max-width: 1008px;
+  border: 4px solid var(--color-ink);
 }
 
 .about-experience {
-  margin: 4rem auto;
+  margin: 0 0 4rem;
 }
 
 .about-experience__grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  max-width: var(--page-max-width);
+  grid-template-columns: minmax(0, 1fr);
+  max-width: var(--content-max-width);
   margin-inline: auto;
 }
 
+/* Ink on white is 15.8:1. Tight padding on small screens so large text has
+   room. */
 .about-experience__card {
-  background: var(--blade-light-bg);
-  border: var(--blade-light-border);
-  border-radius: var(--borderRadius);
-  padding: 1.5rem;
+  background: var(--site-surface);
+  border: 4px solid var(--color-ink);
+  padding: 0.75rem;
 }
 
 .about-experience__card h3 {
   margin-bottom: 1rem;
+  font-size: min(var(--font-size-h3), 11vw);
 }
 
 .about-experience__card ul {
   margin: 0;
-  padding-left: 1.25rem;
+  padding: 0;
+  list-style: none;
 }
 
 .about-experience__card li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 1rem 0;
+  border-top: 2px solid var(--color-ink);
   line-height: 1.6;
+  overflow-wrap: anywhere; /* lets the text shrink beside the shape */
 }
 
-@media (min-width: 768px) {
+.about-experience__card li:last-child {
+  padding-bottom: 0.25rem;
+}
+
+/* Decorative shapes: empty generated content, so nothing is announced. Sized
+   (with the gap) in px so they don't take room from the text when it is
+   enlarged (WCAG 1.4.4). */
+.about-experience__card li::before {
+  content: "";
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-terracotta);
+}
+
+.about-experience__card li:nth-child(2)::before {
+  border-radius: 0;
+  background: var(--color-blue);
+}
+
+.about-experience__card li:nth-child(3)::before {
+  border-radius: 0;
+  background: var(--color-mustard);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.about-experience__card li:nth-child(4)::before {
+  border-radius: 999px 999px 0 0;
+  background: var(--color-sage);
+}
+
+@media (min-width: 48em) {
+  .about-experience__card {
+    padding: 1.5rem 2rem;
+  }
+}
+
+@media (min-width: 62em) {
   .about-intro {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     align-items: center;
-  }
-
-  .about-experience__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem;
   }
 }
-/* End About Page */
+
+/* End About page: intro and experience */
 
 /* Unordered list styles */
 .li-icon-wrapper-price {
@@ -2186,95 +2255,135 @@ a.react {
 
 /****** Client Feedback ******/
 
-/* Start Testimonials */
+/*#########*/
+/* Testimonials (About page) */
+/*#########*/
 
 .client-testimonials {
-  margin: 4rem auto;
-  padding: 0;
+  margin: 0 0 4rem;
 }
 
-.client-testimonials__container {
-  max-width: var(--max-width);
-  margin-inline: auto;
-  padding: 2rem;
-  background: var(--blade-dark-bg);
-  border-radius: var(--borderRadius);
-}
-
+/* 1 column, 2 from 62em. */
 .client-testimonials__grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
 }
 
+/* White card with a 4px ink border on the cream page. */
 .client-testimonials__card {
   margin: 0;
-  padding: 2rem;
-  background: var(--blade-light-bg);
-  color: var(--site-text-dark);
-  border-radius: var(--borderRadius);
-  border-left: 5px solid var(--site-text-dark);
-  position: relative;
+  background: var(--site-surface);
+  color: var(--color-ink); /* ink on white is 15.8:1 */
+  border: 4px solid var(--color-ink);
 }
 
-/* Browsers indent a blockquote by default; the card already has padding. */
+/* Colored accent bar. Decorative: it carries no meaning or text. */
+.client-testimonials__card::before {
+  content: "";
+  display: block;
+  height: 1.25rem;
+  background: var(--color-pink);
+  border-bottom: 4px solid var(--color-ink);
+}
+
+.client-testimonials__card:nth-child(even)::before {
+  background: var(--color-sage);
+}
+
+/* Browsers indent a blockquote by default; the padding does that job here. */
 .client-testimonials__blockquote {
   margin: 0;
-}
-
-/* Decorative quote mark: the empty text after the slash stops screen readers
-   announcing it. */
-.client-testimonials__card::before {
-  content: "“" / "";
-  position: absolute;
-  top: 0.75rem;
-  left: 1rem;
-  font-size: 3rem;
-  line-height: 1;
-  color: var(--site-text-dark);
-  font-family: Georgia, serif;
+  padding: 1rem 0.75rem 0;
 }
 
 .client-testimonials__highlight {
-  margin: 0 0 1rem 0;
-  padding-left: 1.75rem;
-  color: var(--site-text-dark);
-  font-size: 1.25rem;
-  line-height: 1.35;
-  font-weight: 700;
+  margin: 0 0 1rem;
+  font-family: var(--headingFont);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.25;
 }
 
 .client-testimonials__quote {
-  margin: 0 0 1rem 0;
-  color: var(--site-text-dark);
-  font-size: 1rem;
-  line-height: 1.6;
-  font-style: italic;
+  margin: 0 0 1rem;
+  line-height: 1.65;
+}
+
+.client-testimonials__footer {
+  padding: 0 0.75rem 1rem;
 }
 
 .client-testimonials__footer cite {
-  color: var(--site-text);
   font-style: normal;
   font-weight: 700;
 }
 
-@media (min-width: 768px) {
+/* Small screens: a smaller highlight, capped by screen width so enlarged text
+   doesn't split words mid-letter (WCAG 1.4.4). */
+@media not all and (min-width: 48em) {
+  .client-testimonials__highlight {
+    font-size: min(1.25rem, 10vw);
+  }
+}
+
+@media (min-width: 48em) {
+  .client-testimonials__blockquote {
+    padding: 1.5rem 2rem 0;
+  }
+
+  .client-testimonials__footer {
+    padding: 0 2rem 1.5rem;
+  }
+}
+
+@media (min-width: 62em) {
   .client-testimonials__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
 /* End Testimonials */
 
+/*#########*/
+/* Outdoor photos (About page) */
+/*#########*/
+
+/* 1 column, 2 from 48em, 3 from 75em. */
 .outdoor-list {
   display: grid;
-  gap: 2rem 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
   padding-bottom: 3rem;
 }
 
+/* Every photo gets the same 4:3 crop (object-fit: cover is the component's
+   default). content-box applies the ratio to the photo, inside the border. */
 .outdoor-img {
-  height: 15rem;
-  border-radius: var(--borderRadius);
+  box-sizing: content-box;
+  aspect-ratio: 4 / 3;
+  border: 4px solid var(--color-ink);
 }
+
+/* gatsby-plugin-image adds an invisible "sizer" that forces the photo's own
+   shape. Hidden so the aspect-ratio above sets the frame height. */
+.outdoor-img > div[aria-hidden="true"]:not([data-placeholder-image]) {
+  display: none;
+}
+
+@media (min-width: 48em) {
+  .outdoor-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 75em) {
+  .outdoor-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* End Outdoor photos */
 
 /*#########*/
 /* Thank you page */
@@ -2390,40 +2499,6 @@ a.react {
     align-items: center;
   }
 
-  .about-page {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    /* height: 400px; */
-  }
-
-  .about-img {
-    border-radius: var(--borderRadius);
-    height: 500px;
-  }
-
-  .outdoor-list {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .outdoor-img {
-    height: 9rem;
-  }
-}
-
-@media (min-width: 576px) {
-  .outdoor-list {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .outdoor-img {
-    height: 10rem;
-  }
-}
-
-@media (min-width: 1200px) {
-  .outdoor-list {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
 }
 
 @media (max-width: 991px) {
@@ -2432,25 +2507,9 @@ a.react {
   }
 }
 
-@media (min-width: 602px) {
-  .outdoor-list {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-}
-
 @media (max-width: 800px) {
-  .outdoor-list {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .qa-blurb {
     max-width: 100%;
-  }
-}
-
-@media (max-width: 500px) {
-  .outdoor-list {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -3255,49 +3314,85 @@ a.react {
   background: var(--site-bg-strong);
 }
 
-/* ============================================================
-   SKILLS COMPONENT
-   ============================================================ */
+/*#########*/
+/* Skills (About page) */
+/*#########*/
 
 .skills-hero {
-  margin: 4rem auto;
+  margin: 0 auto 4rem;
   max-width: var(--page-max-width);
 }
 
-.skills-heading {
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
+/* 1 column, 2 from 48em, 4 from 75em: four cards never make a 3+1 row. */
 .skills-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
 }
 
 .skills-col {
-  background: var(--blade-light-bg);
-  border: var(--blade-light-border);
-  border-radius: var(--borderRadius);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-1);
+  background: var(--site-surface);
+  color: var(--color-ink); /* ink on white is 15.8:1 */
+  border: 4px solid var(--color-ink);
 }
 
+/* Colored heading blocks, approved pairings only. */
 .skills-col h3 {
-  margin-bottom: 1rem;
-  color: var(--site-text-dark);
-  font-size: var(--font-size-h4);
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--skill-bg);
+  color: var(--skill-fg);
+  border-bottom: 4px solid var(--color-ink);
+  font-size: var(--font-size-h3);
+}
+
+.skills-col:nth-child(1) {
+  --skill-bg: var(--color-terracotta);
+  --skill-fg: var(--color-cream); /* 4.88:1 */
+}
+.skills-col:nth-child(2) {
+  --skill-bg: var(--color-blue);
+  --skill-fg: var(--color-cream); /* 10.03:1 */
+}
+.skills-col:nth-child(3) {
+  --skill-bg: var(--color-mustard);
+  --skill-fg: var(--color-ink); /* 7.02:1 */
+}
+.skills-col:nth-child(4) {
+  --skill-bg: var(--color-sage);
+  --skill-fg: var(--color-ink); /* 7.15:1 */
 }
 
 .skills-col ul {
   margin: 0;
-  padding-left: 1.25rem;
+  padding: 0.75rem 0.75rem 0.75rem 1.75rem;
 }
 
 .skills-col li {
   line-height: 1.8;
-  color: var(--site-text);
 }
+
+@media (min-width: 48em) {
+  .skills-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills-col h3 {
+    padding: 1rem 1.25rem;
+  }
+
+  .skills-col ul {
+    padding: 1rem 1.25rem 1.25rem 2.5rem;
+  }
+}
+
+@media (min-width: 75em) {
+  .skills-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* End Skills */
 
 /* ============================================================
    SERVICE REQUEST + THANK YOU PAGES

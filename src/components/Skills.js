@@ -3,8 +3,10 @@ import React from "react"
 const Skills = () => {
   return (
     <section className="skills-hero" aria-labelledby="skills-heading">
-      <div className="skills-heading">
-        <h2 id="skills-heading">Skills</h2>
+      <div className="section-header section-header--center">
+        <h2 id="skills-heading" className="section-title">
+          Skills
+        </h2>
       </div>
       <div className="skills-container">
         <div className="skills-col">

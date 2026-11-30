@@ -60,7 +60,9 @@ const About = () => {
             <article className="about-experience__card">
               <h3>Professional experience</h3>
 
-              <ul>
+              {/* role="list": Safari drops list semantics when bullets are
+                  removed in CSS */}
+              <ul role="list">
                 <li>TenGun Design — Content Engineer | QA Specialist</li>
                 <li>Designit / Rational — Content Engineer | QA Specialist</li>
                 <li>Freelance Website & Graphic Design</li>
