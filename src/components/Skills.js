@@ -13,11 +13,11 @@ const Skills = () => {
           <h3>Design</h3>
           <ul>
             <li>Figma</li>
-            <li>Adobe Photoshop CC</li>
-            <li>Adobe Illustrator CC</li>
+            <li>Adobe Photoshop</li>
+            <li>Adobe Illustrator</li>
             <li>Adobe Express</li>
             <li>Adobe Premiere Pro</li>
-            <li>Adobe InDesign CC</li>
+            <li>Adobe InDesign</li>
           </ul>
         </div>
         <div className="skills-col">
