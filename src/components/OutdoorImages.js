@@ -40,7 +40,12 @@ const OutdoorImages = () => {
   }))
 
   return (
-    <section>
+    <section aria-labelledby="about-outdoors-heading">
+      <div className="section-header section-header--center">
+        <h2 id="about-outdoors-heading" className="section-title">
+          Away from the screen
+        </h2>
+      </div>
       <OutdoorList outdoors={outdoors} />
     </section>
   )

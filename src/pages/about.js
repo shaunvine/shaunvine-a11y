@@ -12,11 +12,9 @@ const About = () => {
       <div className="page about-page-redesign">
         <section className="about-intro">
           <div className="about-intro__content">
-            <p className="about-intro__eyebrow">About my work</p>
+            <p className="about-intro__eyebrow">Creative Technologist</p>
 
-            <h1 className="about-intro__title">
-              Creative Technologist
-            </h1>
+            <h1 className="about-intro__title">Hi, I'm Shaun.</h1>
 
             <p>
               I'm a CPACC-certified Accessibility Auditor and Manual QA
@@ -76,9 +74,7 @@ const About = () => {
 
         <ClientTestimonials />
 
-        <section>
-          <OutdoorImages />
-        </section>
+        <OutdoorImages />
       </div>
     </Layout>
   )

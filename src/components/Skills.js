@@ -5,7 +5,7 @@ const Skills = () => {
     <section className="skills-hero" aria-labelledby="skills-heading">
       <div className="section-header section-header--center">
         <h2 id="skills-heading" className="section-title">
-          Skills
+          Skills and tools
         </h2>
       </div>
       <div className="skills-container">
