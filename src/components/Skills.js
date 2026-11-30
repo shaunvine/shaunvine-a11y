@@ -10,6 +10,16 @@ const Skills = () => {
       </div>
       <div className="skills-container">
         <div className="skills-col">
+          <h3>Accessibility QA</h3>
+          <ul>
+            <li>NVDA</li>
+            <li>Axe</li>
+            <li>Lighthouse</li>
+            <li>BrowserStack</li>
+            <li>Jira</li>
+          </ul>
+        </div>
+        <div className="skills-col">
           <h3>Design</h3>
           <ul>
             <li>Figma</li>
@@ -36,6 +46,9 @@ const Skills = () => {
             <li>HTML</li>
             <li>CSS</li>
             <li>React</li>
+            <li>VS Code</li>
+            <li>GitHub</li>
+            <li>Netlify</li>
           </ul>
         </div>
         <div className="skills-col">
@@ -44,19 +57,6 @@ const Skills = () => {
             <li>Claude and Claude Code</li>
             <li>AI-assisted development</li>
             <li>Prompt writing and AI workflows</li>
-          </ul>
-        </div>
-        <div className="skills-col">
-          <h3>Tools</h3>
-          <ul>
-            <li>NVDA</li>
-            <li>Axe</li>
-            <li>Lighthouse</li>
-            <li>BrowserStack</li>
-            <li>VS Code</li>
-            <li>GitHub</li>
-            <li>Jira</li>
-            <li>Netlify</li>
           </ul>
         </div>
       </div>
