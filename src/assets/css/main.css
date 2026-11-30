@@ -876,9 +876,10 @@ svg.logo {
   text-transform: none;
 }
 
-/* Small screens (narrower than 48em): the buttons stack, each full width,
-   with a small gap, in the same order; the labels are centered (the heading
-   and paragraph stay left-aligned). The hero keeps its normal 3rem bottom
+/* Small screens (narrower than 48em): the buttons stack, each full width up to
+   22em, with a small gap, in the same order, lined up with the left edge of the
+   text. The labels are centered (the heading and paragraph stay
+   left-aligned). The hero keeps its normal 3rem bottom
    padding, which is far more than the 6px a focus ring needs (3px outline +
    3px offset) and gives the skills band's top rule some room. */
 @media not all and (min-width: 48em) {
@@ -893,6 +894,9 @@ svg.logo {
      screen instead of pushing the button past the edge. The label can also
      wrap onto a second line. */
   .hero .hero-btn {
+    /* Full width on narrow phones, but never stretched across a wide screen.
+       em is the button's own text size, so the cap grows with large text. */
+    max-width: 22em;
     padding-inline: 1rem;
     text-align: center;
   }
