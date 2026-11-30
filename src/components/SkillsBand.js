@@ -2,12 +2,13 @@ import React from "react"
 
 // The skills band from the approved design: five colored blocks in a row.
 // color = a palette name; main.css pairs each with its approved text color.
+// wraps = a two-word label that may break between its words when space is tight.
 const SKILLS = [
   { label: "Design", color: "terracotta" },
-  { label: "Accessibility", color: "sage" },
-  { label: "QA", color: "mustard" },
+  { label: "Accessibility QA", color: "sage", wraps: true },
   { label: "CMS", color: "blue" },
   { label: "Front-end", color: "pink" },
+  { label: "AI", color: "ink" },
 ]
 
 const SkillsBand = () => (
@@ -23,7 +24,9 @@ const SkillsBand = () => (
       {SKILLS.map(skill => (
         <li
           key={skill.label}
-          className={`skills-band__item skills-band__item--${skill.color}`}
+          className={`skills-band__item skills-band__item--${skill.color}${
+            skill.wraps ? " skills-band__item--wraps" : ""
+          }`}
         >
           {skill.label}
         </li>

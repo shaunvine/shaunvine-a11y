@@ -1077,10 +1077,11 @@ svg.logo {
    fit. rem follows the visitor's text size, so with larger default text, or
    "zoom text only", the blocks wrap onto more rows BEFORE a label can run out
    of room (WCAG 1.4.4). At normal text size that gives five in a row from
-   about 1080px, four plus one from 864px, three plus two from 648px, two
-   columns from 432px, and a single stack below that. The widest label,
-   "Accessibility", is 9.4rem wide at weight 700 and the padding is 3rem, so a
-   block always keeps about 12% spare room. */
+   about 1112px, four plus one from 896px, three plus two from 680px, two
+   columns from 464px, and a single stack below that. The widest word,
+   "Accessibility", is 9.4rem wide at weight 700 and the padding is 3rem. The
+   widest label, "Accessibility QA", needs about 15.25rem with its padding
+   (see --wraps below). */
 .skills-band__list {
   display: flex;
   flex-wrap: wrap;
@@ -1100,7 +1101,7 @@ svg.logo {
   display: flex;
   align-items: center;
   /* Side padding is 1.5rem, but only as long as the screen can hold the widest
-     label (9.6rem) plus that padding. With very large text on a very narrow
+     word (9.6rem) plus that padding. With very large text on a very narrow
      screen (say 200% text on a 375px phone) it shrinks, down to 0.25rem, so
      the band is never wider than the screen. At normal text size this is
      always 1.5rem. */
@@ -1109,10 +1110,21 @@ svg.logo {
   font-family: var(--headingFont);
   font-weight: 700;
   font-size: 1.75rem;
-  /* A label never wraps, so it can never break mid-word or at the hyphen in
-     "Front-end". The wrapping above makes sure every label has room. */
+  /* A label doesn't wrap (except --wraps below), so it can never break
+     mid-word or at the hyphen in "Front-end". The row wrapping above makes
+     sure every label has room. */
   white-space: nowrap;
   hyphens: none;
+}
+
+/* A two-word label. min-width keeps it on one line, and makes the row wrap
+   early enough to give it that room. On a screen narrower than 15.5rem (very
+   large text on a phone) the minimum becomes the full width and the label
+   breaks between its words, so the page never scrolls sideways (WCAG 1.4.4
+   and 1.4.10). */
+.skills-band__item--wraps {
+  min-width: min(15.5rem, 100%);
+  white-space: normal;
 }
 
 /* Approved text pairings only */
@@ -1135,6 +1147,10 @@ svg.logo {
 .skills-band__item--pink {
   background: var(--color-pink);
   color: var(--color-ink); /* 8.92:1 */
+}
+.skills-band__item--ink {
+  background: var(--color-ink);
+  color: var(--color-cream); /* 13.32:1 */
 }
 
 /* The band, not the hero, now sits above the page content. Its bottom rule

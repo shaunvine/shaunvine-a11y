@@ -33,17 +33,17 @@ const IndexPage = () => {
               </h1>
 
               <p className="hire">
-                I help teams ship better digital experiences through design,
-                accessibility, QA testing, and CMS expertise.
+                I help teams ship better digital experiences through design, QA
+                testing with an accessibility focus, CMS expertise, and
+                AI-assisted workflows.
               </p>
 
               <div className="hero-actions">
                 <CTA
                   href="#accessibility-findings"
                   className="request-quote-btn hero-btn hero-btn--dark"
-                  ariaLabel="View Accessibility Findings"
                 >
-                  View Accessibility Findings
+                  View findings
                 </CTA>
                 <CTA
                   href="/contact"
@@ -76,8 +76,8 @@ export default IndexPage
 // Homepage Head: keep your LocalBusiness/Person/Service JSON-LD here
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Creative Technologist | Accessibility, QA & CMS"
-    description="Creative Technologist specializing in WCAG accessibility audits, manual QA, and CMS support. Practical, detail-oriented, remote-friendly."
+    title="Creative Technologist | QA, Accessibility & CMS"
+    description="Creative Technologist specializing in manual QA with an accessibility focus, CMS support, and AI-assisted workflows. Practical, detail-oriented, remote-friendly."
     image="/assets/images/shaun-vine-portfolio.jpg"
     pathname={location?.pathname}
     includeJsonLd={true}
