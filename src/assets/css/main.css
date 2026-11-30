@@ -2217,8 +2217,15 @@ a.react {
   position: relative;
 }
 
+/* Browsers indent a blockquote by default; the card already has padding. */
+.client-testimonials__blockquote {
+  margin: 0;
+}
+
+/* Decorative quote mark: the empty text after the slash stops screen readers
+   announcing it. */
 .client-testimonials__card::before {
-  content: "“";
+  content: "“" / "";
   position: absolute;
   top: 0.75rem;
   left: 1rem;

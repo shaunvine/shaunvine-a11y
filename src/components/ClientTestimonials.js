@@ -36,20 +36,26 @@ const ClientTestimonials = () => {
 
         <div className="client-testimonials__grid">
           {testimonials.map(testimonial => (
-            <blockquote
+            <figure
               className="client-testimonials__card"
               key={testimonial.name}
             >
-              <p className="client-testimonials__highlight">
-                {testimonial.highlight}
-              </p>
+              <blockquote className="client-testimonials__blockquote">
+                <p className="client-testimonials__highlight">
+                  {testimonial.highlight}
+                </p>
 
-              <p className="client-testimonials__quote">{testimonial.quote}</p>
+                <p className="client-testimonials__quote">
+                  {testimonial.quote}
+                </p>
+              </blockquote>
 
-              <p className="client-testimonials__footer">
+              {/* The name sits outside the blockquote: it is not part of what
+                  was said. */}
+              <figcaption className="client-testimonials__footer">
                 <cite>{testimonial.name}</cite>
-              </p>
-            </blockquote>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
