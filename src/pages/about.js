@@ -64,7 +64,7 @@ const About = () => {
                 <li>TenGun Design — Content Engineer | QA Specialist</li>
                 <li>Designit / Rational — Content Engineer | QA Specialist</li>
                 <li>Freelance Website & Graphic Design</li>
-                <li>Front-End Website Development</li>
+                <li>Front-end website development</li>
               </ul>
             </article>
           </div>

@@ -31,7 +31,7 @@ const Skills = () => {
           </ul>
         </div>
         <div className="skills-col">
-          <h3>Frontend</h3>
+          <h3>Front-end</h3>
           <ul>
             <li>HTML</li>
             <li>CSS</li>
@@ -40,7 +40,7 @@ const Skills = () => {
           </ul>
         </div>
         <div className="skills-col">
-          <h3>DevOps & Tools</h3>
+          <h3>Tools</h3>
           <ul>
             <li>NVDA</li>
             <li>Axe</li>
