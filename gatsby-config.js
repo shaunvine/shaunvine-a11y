@@ -6,7 +6,7 @@ require("dotenv").config({
     siteMetadata: {
       title: "Creative Technologist | Shaun Vine",
       siteDescription:
-        "Creative Technologist specializing in accessibility, manual QA, CMS implementation, and web design. Helping teams ship better digital experiences.",
+        "Creative Technologist specializing in manual QA with an accessibility focus, CMS support, and AI-assisted workflows. Practical, detail-oriented, remote-friendly.",
       author: "Shaun Vine",
       siteUrl: "https://shaunvine.com",
       // NEW: used by SEOmeta.js when a page doesn't pass an image prop

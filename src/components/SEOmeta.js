@@ -28,7 +28,7 @@ const SEOmeta = ({
   const fallbackTitle = "Creative Technologist | Shaun Vine"
 
   const fallbackDescription =
-    "Creative Technologist specializing in accessibility, manual QA, CMS implementation, and web design. Helping teams ship better digital experiences."
+    "Creative Technologist specializing in manual QA with an accessibility focus, CMS support, and AI-assisted workflows. Practical, detail-oriented, remote-friendly."
 
   const siteTitle = site.siteMetadata.title || fallbackTitle
   const siteDescription =
