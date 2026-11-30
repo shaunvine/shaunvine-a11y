@@ -5,7 +5,6 @@ import Layout from "../components/Layout"
 const Error = () => {
   return (
     <Layout>
-      <SEOmeta title="Error" />
       <div className="error-page">
         <section>
           <h1>404</h1>
@@ -17,3 +16,5 @@ const Error = () => {
 }
 
 export default Error
+
+export const Head = () => <SEOmeta title="Page not found" />

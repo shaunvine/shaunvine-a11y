@@ -76,7 +76,7 @@ export default IndexPage
 // Homepage Head: keep your LocalBusiness/Person/Service JSON-LD here
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Creative Technologist | QA, Accessibility & CMS"
+    title="QA, Accessibility & CMS"
     description="Creative Technologist specializing in manual QA with an accessibility focus, CMS support, and AI-assisted workflows. Practical, detail-oriented, remote-friendly."
     image="/assets/images/shaun-vine-portfolio.jpg"
     pathname={location?.pathname}

@@ -114,7 +114,7 @@ export default DecadeSliderAccessibilityPage
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Fixing an Unlabeled Slider Accessibility Finding"
+    title="Fixing an Unlabeled Slider"
     description="A practical accessibility finding showing how adding an accessible name to a slider improves screen reader support."
     pathname={location?.pathname}
   />

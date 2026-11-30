@@ -85,7 +85,7 @@ export default About
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="About Shaun Vine | Creative Technologist"
+    title="About"
     description="Creative Technologist with 8+ years of experience in accessibility, manual QA, CMS implementation, and web design. Working remotely with teams across the US and beyond."
     image="/assets/images/shaun-vine-portfolio.jpg"
     pathname={location?.pathname || "/about"}

@@ -205,7 +205,7 @@ export default SearchPopupKeyboardSupportPage
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Fixing an Unreachable Search Field — Accessibility Finding"
+    title="Fixing an Unreachable Search Field"
     description="A search popup opens with the keyboard but focus never reaches the search field, so keyboard users can open it and nothing more. This review shows why it fails WCAG 2.1.1 — and why it isn't the keyboard trap it looks like."
     pathname={location?.pathname}
   />

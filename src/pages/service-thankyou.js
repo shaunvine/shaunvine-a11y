@@ -31,7 +31,7 @@ const ServiceThankYou = () => {
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Project Received | Shaun Vine"
+    title="Project received"
     description="Thank you for your service request. I will get back to you within 1–2 business days."
     pathname={location?.pathname}
   />

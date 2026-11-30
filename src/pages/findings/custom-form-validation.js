@@ -246,7 +246,7 @@ export default CustomFormValidationPage
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Custom Form Validation — Accessibility Finding"
+    title="Custom Form Validation"
     description="Native browser validation fires one alert at a time and breaks focus management. This review shows how custom JavaScript validation fixes the experience for keyboard users."
     pathname={location?.pathname}
   />

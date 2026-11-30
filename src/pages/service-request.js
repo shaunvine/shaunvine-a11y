@@ -248,7 +248,7 @@ const ServiceRequestForm = () => {
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Service Request | Shaun Vine"
+    title="Service request"
     description="Start your QA testing or CMS project with Shaun Vine. Fill out the project form and receive a response within 1–2 business days."
     pathname={location?.pathname}
   />

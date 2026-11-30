@@ -6,11 +6,6 @@ import OutdoorImages from "../components/OutdoorImages"
 const ThankYouPage = () => {
   return (
     <Layout>
-      <SEOmeta
-        title="Thank You for contacting me" // This is the title that will appear in the browser tab
-        description="Thank you for contacting me. Your form has been successfully sent. I generally answer within one business day."
-        image="/images/shaun-vine-portfolio.jpg"
-      />
       <div className="page">
         <section className="thankyou-page">
           <div>
@@ -30,3 +25,12 @@ const ThankYouPage = () => {
 }
 
 export default ThankYouPage
+
+export const Head = ({ location }) => (
+  <SEOmeta
+    title="Thank you"
+    description="Thank you for contacting me. Your form has been successfully sent. I generally answer within one business day."
+    image="/images/shaun-vine-portfolio.jpg"
+    pathname={location?.pathname}
+  />
+)

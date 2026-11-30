@@ -176,7 +176,7 @@ export default BypassingInaccessibleMapPage
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Bypassing an Inaccessible Map — Accessibility Finding"
+    title="Bypassing an Inaccessible Map"
     description="Google Maps markers are not fully keyboard accessible. This review shows how a map-based site provides a keyboard-accessible alternative so users are not left behind."
     pathname={location?.pathname}
   />

@@ -93,7 +93,7 @@ export default SkipToMainContentPage
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Skip to Main Content Accessibility Finding"
+    title="Skip to Main Content"
     description="A practical accessibility finding showing how skip links help keyboard users bypass repetitive navigation and reach main content faster."
     pathname={location?.pathname}
   />

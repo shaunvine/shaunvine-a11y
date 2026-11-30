@@ -26,7 +26,7 @@ export default ServicesPage
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Services | Shaun Vine"
+    title="Services"
     description="Accessibility audits, manual QA testing, and CMS management. Remote-friendly services for teams that care about quality."
     image="/assets/images/shaun-vine-portfolio.jpg"
     pathname={location?.pathname || "/services"}
