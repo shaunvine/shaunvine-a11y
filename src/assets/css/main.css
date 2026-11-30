@@ -2109,11 +2109,36 @@ a.react {
 /* End Error Page */
 
 /* Start Contact Page */
+/* Two columns only when each can be at least 26rem wide, otherwise one. rem
+   follows the text size, including "zoom text only", where an em media query
+   would not move. At the default size the change is at about 980px.
+   min(26rem, 100%) stops a column being wider than the screen, and
+   overflow-wrap lets a long word wrap rather than run off the edge
+   (WCAG 1.4.4, 1.4.10). */
 .contact-page {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+  align-items: center;
   gap: 2rem 3rem;
   padding-bottom: 3rem;
+  overflow-wrap: break-word;
 }
+
+/* The side padding is 2.5rem at the default text size. It only shrinks (down to
+   0.5rem) when very large text meets a narrow screen, where full padding would
+   leave too little room for the fields. */
+.contact-form {
+  padding-inline: clamp(0.5rem, calc(50vw - 7.5rem), 2.5rem);
+}
+
+/* The same idea inside the fields (0.75rem by default, down to 0.25rem), so
+   the placeholder text isn't cut off. Both classes are needed to override the
+   shared .a11y-form rule further down. */
+.contact-form.a11y-form input,
+.contact-form.a11y-form textarea {
+  padding-inline: clamp(0.25rem, calc(50vw - 9.25rem), 0.75rem);
+}
+
 /* End Contact Page */
 
 /*#########*/
@@ -2507,14 +2532,6 @@ a.react {
 /******** Media Queries for Responsive Design ********/
 
 /* Responsive: stack columns on smaller screens */
-
-@media (min-width: 992px) {
-  .contact-page {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
-
-}
 
 @media (max-width: 991px) {
   .qa-info {
