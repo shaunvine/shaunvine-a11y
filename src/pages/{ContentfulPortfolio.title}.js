@@ -171,12 +171,13 @@ export const query = graphql`
   }
 `
 
-export const Head = ({ data }) => {
+export const Head = ({ data, location }) => {
   const { title, description } = data.contentfulPortfolio
   return (
     <SEOmeta
       title={title}
       description={description?.raw ? extractTextFromRaw(description.raw) : ""}
+      pathname={location?.pathname}
     />
   )
 }
