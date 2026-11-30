@@ -2349,7 +2349,7 @@ a.react {
 /* Outdoor photos (About page) */
 /*#########*/
 
-/* 1 column, 2 from 48em, 3 from 75em. */
+/* 1 column, 3 from 48em: three photos never make a 2+1 row. */
 .outdoor-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2372,12 +2372,6 @@ a.react {
 }
 
 @media (min-width: 48em) {
-  .outdoor-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 75em) {
   .outdoor-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
