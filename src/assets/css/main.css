@@ -2995,16 +2995,32 @@ a.react {
   }
 }
 
+/* The link lines up with the left edge of the cards. max-width: none removes
+   the global paragraph cap so the paragraph is as wide as the grid. */
 .selected-work__more {
+  max-width: none;
   margin: 2rem 0 0;
-  text-align: center;
+}
+
+/* A single column is capped and centered (see above), so the paragraph under
+   it takes the same width and position. */
+.projects-list--md-1 + .selected-work__more {
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 75em) {
+  .projects-list--md-1:not(.projects-list--lg-1) + .selected-work__more {
+    max-width: none;
+  }
 }
 
 /* Always underlined (2px, offset 3px). Color: link blue on cream, an approved
    link pairing; focus uses currentColor so it shows on any background. */
 .selected-work__link {
   display: inline-block;
-  padding: 0.5rem 0.25rem; /* 44px+ tall target */
+  /* 44px+ tall target. No left padding, so the text starts at the card edge. */
+  padding: 0.5rem 0.25rem 0.5rem 0;
   font-weight: 700;
   color: var(--link-text);
   text-decoration: underline;
