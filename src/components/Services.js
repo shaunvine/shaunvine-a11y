@@ -77,9 +77,8 @@ const Services = () => {
             href="/service-request"
             wrapperClassName="button-group"
             className="request-quote-btn"
-            ariaLabel="Request a quote via the service request form"
           >
-            Get in Touch
+            Get in touch
           </CTA>
         </article>
       </div>
