@@ -10,15 +10,16 @@ const About = () => {
   return (
     <Layout>
       <div className="page about-page-redesign">
+        <header className="findings-page__header">
+          <h1 className="section-title">About</h1>
+        </header>
+
         <section className="about-intro">
           <div className="about-intro__content">
-            <p className="about-intro__eyebrow">Creative Technologist</p>
-
-            <h1 className="about-intro__title">Hi, I'm Shaun.</h1>
-
             <p>
-              I'm a CPACC-certified Accessibility Auditor and Manual QA
-              Specialist working remotely with teams across the US and beyond.
+              <strong>Hi, I'm Shaun.</strong> I'm a CPACC-certified
+              Accessibility Auditor and Manual QA Specialist working remotely
+              with teams across the US and beyond.
             </p>
 
             <p>

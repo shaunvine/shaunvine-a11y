@@ -2096,7 +2096,7 @@ a.react {
 /* The vw caps below only apply with very large text on a narrow screen, so a
    long word such as "Experience" fits instead of splitting mid-letter. At the
    default text size nothing changes. */
-.about-page-redesign .section-title {
+.about-page-redesign h2.section-title {
   font-size: min(var(--font-size-section-title), 15vw);
 }
 
@@ -2108,24 +2108,7 @@ a.react {
   margin: 0 0 4rem;
 }
 
-/* Terracotta on cream is 4.88:1 */
-.about-intro__eyebrow {
-  margin: 0 0 0.75rem;
-  font-family: var(--headingFont);
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
-  color: var(--color-terracotta);
-}
-
-/* Ink on cream is 13.32:1. The rem part of the size follows the user's text
-   setting; the vw cap keeps "Technologist" on one line. */
-.about-intro__title {
-  font-size: min(clamp(2rem, 1rem + 4.5vw, 4.5rem), 13vw);
-  line-height: 1.05;
-}
-
-.about-intro__content p:not(.about-intro__eyebrow) {
+.about-intro__content p {
   max-width: 36rem;
   font-size: 1.2rem;
   line-height: 1.65;
