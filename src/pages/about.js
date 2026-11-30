@@ -17,9 +17,9 @@ const About = () => {
         <section className="about-intro">
           <div className="about-intro__content">
             <p>
-              <strong>Hi, I'm Shaun.</strong> I'm a CPACC-certified
-              Accessibility Auditor and Manual QA Specialist working remotely
-              with teams across the US and beyond.
+              <strong>Hi, I'm Shaun.</strong> I'm a Manual QA Specialist with a
+              focus on accessibility, CPACC certified, working remotely with
+              teams across the US and beyond.
             </p>
 
             <p>
@@ -29,9 +29,9 @@ const About = () => {
             </p>
 
             <p>
-              My background combines accessibility testing, manual QA, content
-              engineering, CMS implementation, and collaboration with design and
-              development teams.
+              My background combines manual QA, accessibility testing, content
+              engineering, CMS implementation, AI-assisted development, and
+              collaboration with design and development teams.
             </p>
           </div>
 
@@ -86,7 +86,7 @@ export default About
 export const Head = ({ location }) => (
   <SEOmeta
     title="About"
-    description="Creative Technologist with 8+ years of experience in accessibility, manual QA, CMS implementation, and web design. Working remotely with teams across the US and beyond."
+    description="Creative Technologist with 8+ years of experience in manual QA, accessibility testing, CMS implementation, and web design. Working remotely with teams across the US and beyond."
     image="/assets/images/shaun-vine-portfolio.jpg"
     pathname={location?.pathname || "/about"}
     includeJsonLd={false}

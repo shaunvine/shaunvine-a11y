@@ -3354,7 +3354,8 @@ a.react {
   max-width: var(--page-max-width);
 }
 
-/* 1 column, 2 from 48em, 4 from 75em: four cards never make a 3+1 row. */
+/* Five cards: 1 column on small screens, a row of three above a row of two from
+   48em, all five from 75em. No width leaves a single card on its own row. */
 .skills-container {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -3390,6 +3391,10 @@ a.react {
   --skill-fg: var(--color-ink); /* 7.02:1 */
 }
 .skills-col:nth-child(4) {
+  --skill-bg: var(--color-ink);
+  --skill-fg: var(--color-cream); /* 13.32:1 */
+}
+.skills-col:nth-child(5) {
   --skill-bg: var(--color-sage);
   --skill-fg: var(--color-ink); /* 7.15:1 */
 }
@@ -3404,8 +3409,18 @@ a.react {
 }
 
 @media (min-width: 48em) {
+  /* Six columns: the first three cards take two each, the last two take three
+     each. */
   .skills-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .skills-col {
+    grid-column: span 2;
+  }
+
+  .skills-col:nth-child(n + 4) {
+    grid-column: span 3;
   }
 
   .skills-col h3 {
@@ -3419,7 +3434,13 @@ a.react {
 
 @media (min-width: 75em) {
   .skills-container {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  /* :nth-child(n) matches every card and is needed to override the span rules
+     above. */
+  .skills-col:nth-child(n) {
+    grid-column: auto;
   }
 }
 

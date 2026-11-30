@@ -27,7 +27,7 @@ const Skills = () => {
             <li>Optimizely</li>
             <li>Airtable</li>
             <li>WordPress</li>
-            <li>SquareSpace</li>
+            <li>Squarespace</li>
           </ul>
         </div>
         <div className="skills-col">
@@ -36,7 +36,14 @@ const Skills = () => {
             <li>HTML</li>
             <li>CSS</li>
             <li>React</li>
-            <li>Gatsby</li>
+          </ul>
+        </div>
+        <div className="skills-col">
+          <h3>AI</h3>
+          <ul>
+            <li>Claude and Claude Code</li>
+            <li>AI-assisted development</li>
+            <li>Prompt writing and AI workflows</li>
           </ul>
         </div>
         <div className="skills-col">
@@ -48,7 +55,7 @@ const Skills = () => {
             <li>BrowserStack</li>
             <li>VS Code</li>
             <li>GitHub</li>
-            <li>JIRA</li>
+            <li>Jira</li>
             <li>Netlify</li>
           </ul>
         </div>
