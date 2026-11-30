@@ -243,7 +243,7 @@ export default ContactForm
 export const Head = ({ location }) => (
   <SEOmeta
     title="Contact"
-    description="Contact Shaun Vine for Manual QA Testing, accessibility audits, or CMS support."
+    description="Contact Shaun Vine for manual QA testing, accessibility testing, or CMS support."
     image="/images/shaun-vine-portfolio.jpg"
     pathname={location?.pathname}
     includeJsonLd={false}

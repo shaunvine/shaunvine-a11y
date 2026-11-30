@@ -4,19 +4,6 @@ import { FaUniversalAccess, FaClipboardCheck, FaEdit, FaHandshake } from "react-
 
 const services = [
   {
-    title: "Accessibility Audits",
-    icon: <FaUniversalAccess aria-hidden="true" />,
-    description:
-      "Thorough WCAG reviews that uncover real barriers — not just automated flags.",
-    items: [
-      "Screen Reader Testing",
-      "Keyboard Navigation & Focus Management",
-      "WCAG 2.1 / 2.2 Compliance Reviews",
-      "Color Contrast Analysis",
-      "Findings Reports with Remediation Guidance",
-    ],
-  },
-  {
     title: "Manual QA Testing",
     icon: <FaClipboardCheck aria-hidden="true" />,
     description:
@@ -27,6 +14,19 @@ const services = [
       "Pre-Launch Checks & Post-Update Validation",
       "Content QA",
       "Documented Bug Reports & Dev Team Sync",
+    ],
+  },
+  {
+    title: "Accessibility Testing",
+    icon: <FaUniversalAccess aria-hidden="true" />,
+    description:
+      "Thorough WCAG reviews that uncover real barriers — not just automated flags.",
+    items: [
+      "Screen Reader Testing",
+      "Keyboard Navigation & Focus Management",
+      "WCAG 2.1 / 2.2 Compliance Reviews",
+      "Color Contrast Analysis",
+      "Findings Reports with Remediation Guidance",
     ],
   },
   {
