@@ -455,11 +455,18 @@ svg.logo {
   border-bottom: 4px solid var(--color-ink); /* F6 header rule */
 }
 
+/* Mobile: logo left, menu button right. min-height and flex-wrap mean that
+   when very large text leaves no room for both, the button drops to its own
+   line instead of crowding the logo or running past the edge, where its focus
+   ring would be cut off (WCAG 1.4.4, 1.4.10, 2.4.7). */
 .nav-header {
-  height: 6rem;
+  min-height: 6rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
 }
 
 /* Logo link: the animated SV mark plus three decorative shapes */
@@ -683,8 +690,10 @@ svg.logo {
   box-shadow: 0 4px 0 var(--color-ink);
 }
 
-/* Mobile menu button wrapper */
+/* Mobile menu button wrapper. The auto margin keeps the button on the right
+   when it wraps onto its own line. */
 .nav-controls {
+  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -698,8 +707,50 @@ svg.logo {
   padding: 1rem 0 1.25rem; /* mobile: space for the button and its 4px bar */
 }
 
-/* Desktop layout for the nav actions */
+/* Desktop. In em, matching the mobile menu query above, so large text keeps
+   the mobile layout until there is room (WCAG 1.4.4). */
 @media (min-width: 62em) {
+  /* Logo on the left, links and Contact on the right. flex-wrap means that
+     if the row ever gets too tight it wraps instead of overflowing (1.4.10). */
+  .nav-center {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 1.5rem 0;
+  }
+
+  .nav-header {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .nav-btn {
+    display: none;
+  }
+
+  /* Menu is always visible on desktop. The collapsed mobile state lives in
+     a mobile-only query, so nothing needs undoing here. */
+  .nav-links {
+    margin: 0;
+    padding: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 0.625rem 0.75rem;
+    border-top: none;
+    font-size: 1.25rem;
+  }
+
+  .contact-link {
+    justify-content: flex-end;
+    align-items: center;
+  }
+
   .nav-actions {
     margin-left: 0.5rem;
     padding: 0;
@@ -2441,53 +2492,6 @@ a.react {
 /* Responsive: stack columns on smaller screens */
 
 @media (min-width: 992px) {
-  /* Logo on the left, links and Contact on the right. flex-wrap means that
-     if the row ever gets too tight it wraps instead of overflowing (1.4.10). */
-  .nav-center {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1rem;
-    padding: 1.5rem 0;
-  }
-
-  .nav-header {
-    padding: 0;
-    height: auto;
-  }
-
-  .nav-btn {
-    display: none;
-  }
-
-  /* Menu is always visible on desktop. The collapsed mobile state lives in
-     a mobile-only query, so nothing needs undoing here. */
-  .nav-links {
-    margin: 0;
-    padding: 0;
-    flex-direction: row;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .nav-link {
-    padding: 0.625rem 0.75rem;
-    border-top: none;
-    font-size: 1.25rem;
-  }
-
-  .contact-link {
-    justify-content: flex-end;
-    align-items: center;
-  }
-
-  svg.logo {
-    width: 120px;
-    padding: 2px;
-    fill: none;
-  }
-
   .contact-page {
     grid-template-columns: 1fr 1fr;
     align-items: center;
