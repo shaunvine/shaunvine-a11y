@@ -1072,32 +1072,22 @@ svg.logo {
   margin-bottom: 0; /* the global "section" rule adds 4rem; the band opts out */
 }
 
-/* The number of blocks per row is not set by the screen width. Each block asks
-   for at least 13.5rem (see flex below) and the row wraps when they don't all
-   fit. rem follows the visitor's text size, so with larger default text, or
-   "zoom text only", the blocks wrap onto more rows BEFORE a label can run out
-   of room (WCAG 1.4.4). At normal text size that gives five in a row from
-   about 1112px, four plus one from 896px, three plus two from 680px, two
-   columns from 464px, and a single stack below that. The widest word,
-   "Accessibility", is 9.4rem wide at weight 700 and the padding is 3rem. The
-   widest label, "Accessibility QA", needs about 15.25rem with its padding
-   (see --wraps below). */
+/* Blocks per row: one on small screens, three then two from 48em, all five
+   from 75em. No width leaves a single block on its own row. The breakpoints are
+   in em, so with larger default text, or "zoom text only", the band drops to
+   fewer columns before a label can run out of room (WCAG 1.4.4, 1.4.10). */
 .skills-band__list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
-/* flex: 1 1 13.5rem. The blocks in a row share the width equally, so a short
-   last row stretches to fill it (no empty cell) and the blocks in a row are
-   the same height. A flex item can't shrink below its own text
-   (min-width: auto), which is a second safeguard against overlap. Flex with
-   align-items: center keeps the label vertically centred in its block. */
+/* The blocks in a row are the same height. Flex with align-items: center keeps
+   the label vertically centred in its block. */
 .skills-band__item {
-  flex: 1 1 13.5rem;
   display: flex;
   align-items: center;
   /* Side padding is 1.5rem, but only as long as the screen can hold the widest
@@ -1111,20 +1101,46 @@ svg.logo {
   font-weight: 700;
   font-size: 1.75rem;
   /* A label doesn't wrap (except --wraps below), so it can never break
-     mid-word or at the hyphen in "Front-end". The row wrapping above makes
-     sure every label has room. */
+     mid-word or at the hyphen in "Front-end". */
   white-space: nowrap;
   hyphens: none;
 }
 
-/* A two-word label. min-width keeps it on one line, and makes the row wrap
-   early enough to give it that room. On a screen narrower than 15.5rem (very
-   large text on a phone) the minimum becomes the full width and the label
-   breaks between its words, so the page never scrolls sideways (WCAG 1.4.4
-   and 1.4.10). */
+/* A two-word label. With very large text on a phone it breaks between its
+   words, so the page never scrolls sideways. */
 .skills-band__item--wraps {
-  min-width: min(15.5rem, 100%);
   white-space: normal;
+}
+
+/* Six columns: the first three blocks take two each, the last two take three
+   each, giving a row of three above a row of two. The narrowest block is 16em,
+   enough for the widest label (about 15.25rem). */
+@media (min-width: 48em) {
+  .skills-band__list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .skills-band__item {
+    grid-column: span 2;
+  }
+
+  .skills-band__item:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+
+/* One row. Columns are equal, except that none is narrower than its label:
+   just above 75em a fifth of the screen is slightly too narrow for
+   "Accessibility QA". :nth-child(n) matches every block and is needed to
+   override the span rules above. */
+@media (min-width: 75em) {
+  .skills-band__list {
+    grid-template-columns: repeat(5, minmax(max-content, 1fr));
+  }
+
+  .skills-band__item:nth-child(n) {
+    grid-column: auto;
+  }
 }
 
 /* Approved text pairings only */
