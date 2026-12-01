@@ -8,7 +8,6 @@ const findings = [
     title: "Skip to Main Content",
     summary:
       "A quick review of how skip links improve keyboard navigation and help users reach page content faster.",
-    image: "/assets/video-covers/skip-to-main-content-thumbnail.jpg",
     imageAlt: "Screenshot showing a Skip to Main Content accessibility check",
   },
 
@@ -18,7 +17,6 @@ const findings = [
     title: "Fixing an Unlabeled Slider",
     summary:
       "A review of an accessibility issue where a decade slider exposed its value but lacked an accessible name, making its purpose unclear to screen reader users.",
-    image: "/assets/video-covers/decade-slider-thumbnail.jpg",
     imageAlt:
       "Title card reading Fixing an Unlabeled Slider with the subtitle Screen Reader Support",
   },
@@ -29,7 +27,6 @@ const findings = [
     title: "Bypassing an Inaccessible Map",
     summary:
       "Google Maps markers are not fully keyboard accessible. This review shows how one site provides a keyboard-accessible alternative so users are not left behind.",
-    image: "/assets/video-covers/bypassing-an-inaccessible-map-thumbnail.jpg",
     imageAlt:
       "Title card reading Bypassing an Inaccessible Map with the subtitle Keyboard & Screen Reader Support",
   },
@@ -40,7 +37,6 @@ const findings = [
     title: "Custom Form Validation",
     summary:
       "Native browser validation fires one alert at a time and breaks focus management. This review shows how custom JavaScript validation fixes the experience for keyboard users.",
-    image: "/assets/video-covers/form-validation-thumbnail.jpg",
     imageAlt:
       "Title card reading Custom Form Validation with the subtitle Keyboard Support",
   },
@@ -51,7 +47,6 @@ const findings = [
     title: "Fixing an Unreachable Search Field",
     summary:
       "A search popup opens with the keyboard, but focus never reaches the search field — leaving the search feature unusable without a mouse. A look at why this fails WCAG 2.1.1 rather than the keyboard-trap criterion it resembles.",
-    image: "/assets/video-covers/search-popup-thumbnail.jpg",
     imageAlt:
       "Title card reading Fixing an Unreachable Search Field with the subtitle Keyboard Support",
   },
