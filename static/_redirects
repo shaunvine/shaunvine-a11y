@@ -1,2 +1,5 @@
-/manual-qa-services  /services  301
-/cms-services        /services  301
+/manual-qa-services  /about    301
+/cms-services        /about    301
+/services            /about    301
+/service-request     /contact  301
+/service-thankyou    /contact  301

@@ -144,14 +144,6 @@ const Navbar = () => {
           </Link>
 
           <Link
-            to="/services"
-            className="nav-link"
-            onClick={closeMenu}
-          >
-            Services
-          </Link>
-
-          <Link
             to="/about"
             className="nav-link"
             onClick={closeMenu}

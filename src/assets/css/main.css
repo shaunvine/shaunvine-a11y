@@ -279,22 +279,6 @@ label {
   text-transform: capitalize;
 }
 
-select {
-  color: var(--site-text);
-}
-
-/* Make the placeholder option look like a placeholder */
-select option[value=""] {
-  color: var(--site-text-muted);
-}
-
-input[type="date"] {
-  height: 40px;
-  padding: 8px;
-  font-size: 1rem;
-  box-sizing: border-box;
-}
-
 .form-row {
   margin-bottom: 1rem;
 }
@@ -1358,7 +1342,7 @@ svg.logo {
   margin: 4rem auto;
 }
 
-/* Header: the same left-aligned title style as the Work and Services pages
+/* Header: the same left-aligned title style as the Work page
    (.section-title size, ink), with a 4px ink rule underneath, the thick-rule
    language of the approved F6 design. */
 .finding-detail__header {
@@ -1619,102 +1603,6 @@ svg.logo {
 /* END Transcript */
 
 /* END Findings Detail Page */
-
-/* Start Services Page */
-
-/* No padding of its own: .page (90vw) is the shared page gutter, and the
-   How I work section sits directly in it too, so both line up. Extra side
-   padding here used to make the cards much narrower than the rest of the page
-   on small screens. Vertical spacing is margin only, one 4rem value, the same
-   gap the homepage sections use. Margins between siblings collapse, so the
-   header, cards and How I work are each 4rem apart, not 4rem plus padding. */
-.services-overview {
-  margin: 4rem 0; /* the one 4rem section gap used across the site */
-  padding: 0;
-}
-
-/* minmax(0, 1fr), not plain 1fr: a plain 1fr column will not shrink below its
-   longest word, so with enlarged text it pushed the cards past the screen
-   edge and they were cut off (WCAG 1.4.4, 1.4.10). */
-.services-overview__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-  /* No max-width: .page already limits the width, and a narrower grid left
-     the cards inset from the headings and How I work on wide screens. */
-}
-
-/* Tight padding on small screens so enlarged text has room; roomier from 48em.
-   overflow-wrap lets a long word wrap rather than run out of the card. */
-.services-overview__card {
-  display: flex;
-  flex-direction: column;
-  background: var(--blade-light-bg);
-  border: var(--blade-light-border);
-  border-radius: var(--borderRadius);
-  padding: 0.75rem;
-  box-shadow: var(--shadow-1);
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-
-.services-overview__icon {
-  font-size: 2rem;
-  color: var(--cta-bg);
-  margin-bottom: 1rem;
-}
-
-.services-overview__title {
-  margin-bottom: 1rem;
-}
-
-.services-overview__list {
-  margin: 0 0 2rem 0;
-  padding-left: 1.125rem;
-}
-
-.services-overview__list li {
-  line-height: 1.6;
-}
-
-@media (min-width: 48em) {
-  .services-overview__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-  }
-
-  .services-overview__card {
-    padding: 1.5rem;
-  }
-}
-
-.services-overview__card--cta {
-  background: var(--cta-bg);
-  border-color: var(--cta-bg);
-  color: var(--cta-text);
-  justify-content: center;
-  align-items: flex-start;
-}
-
-.services-overview__card--cta .services-overview__icon {
-  color: var(--cta-text);
-}
-
-.services-overview__card--cta .services-overview__title,
-.services-overview__card--cta .services-overview__desc {
-  color: var(--cta-text);
-}
-
-.services-overview__card--cta .request-quote-btn {
-  background: var(--cta-text);
-  color: var(--cta-bg);
-}
-
-.services-overview__card--cta .request-quote-btn:hover {
-  background: var(--site-bg-light);
-}
-
-/* End Services Page */
 
 /*#########*/
 /* How I work (About page) */
@@ -2319,17 +2207,6 @@ a.react {
   padding-left: 2.5rem; /* indent amount */
 }
 
-/* Button group sticks to bottom of column */
-.button-group {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: auto;
-  padding-bottom: 1rem;
-  justify-content: center;
-  align-items: center;
-}
-
 /* Button styles */
 .request-quote-btn {
   display: flex;
@@ -2654,8 +2531,7 @@ a.react {
 
 /* Base controls */
 .a11y-form input,
-.a11y-form textarea,
-.a11y-form select {
+.a11y-form textarea {
   display: block;
   width: 100%;
   font: inherit;
@@ -2676,8 +2552,7 @@ a.react {
 
 /* Strong keyboard focus (field itself: subtle) */
 .a11y-form input:focus-visible,
-.a11y-form textarea:focus-visible,
-.a11y-form select:focus-visible {
+.a11y-form textarea:focus-visible {
   outline: none;
 
   /* Only change color; do not change width/margins => no shift */
@@ -2722,7 +2597,6 @@ a.react {
 @media (forced-colors: active) {
   .a11y-form input:focus-visible,
   .a11y-form textarea:focus-visible,
-  .a11y-form select:focus-visible,
   .a11y-form .form-row:focus-within,
   .a11y-form button:focus-visible {
     outline: 2px solid CanvasText;
@@ -3480,69 +3354,6 @@ a.react {
 }
 
 /* End Skills */
-
-/* ============================================================
-   SERVICE REQUEST + THANK YOU PAGES
-   ============================================================ */
-
-.service-request-page {
-  display: grid;
-  gap: 2rem 3rem;
-  padding-bottom: 3rem;
-}
-
-.service-request-info h1 {
-  margin-bottom: 0.5rem;
-}
-
-.service-request-info h2 {
-  margin-bottom: 1rem;
-  font-size: var(--font-size-h3);
-}
-
-.service-request-intro {
-  margin: 1rem 0;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  max-width: var(--content-max-width);
-}
-
-.service-thankyou {
-  min-height: 50vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 3rem 1.5rem;
-  text-align: center;
-}
-
-.service-thankyou h1 {
-  margin-bottom: 1.5rem;
-  color: var(--site-text-dark);
-}
-
-.service-thankyou p {
-  max-width: var(--content-max-width);
-  margin-inline: auto;
-  font-size: 1.125rem;
-}
-
-.service-link {
-  color: var(--link-text);
-  font-weight: 600;
-  text-decoration: underline;
-}
-
-.service-link:hover {
-  color: var(--link-hover-text);
-}
-
-@media (min-width: 768px) {
-  .service-request-page {
-    grid-template-columns: 1fr 2fr;
-    align-items: start;
-  }
-}
 
 /* ============================================================
    PRICING BLADE
