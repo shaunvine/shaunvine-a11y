@@ -221,11 +221,19 @@ const ContactForm = () => {
               <button
                 type="submit"
                 className="btn block"
-                aria-label="Send message"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Sending…" : "Send"}
               </button>
+
+              {/*
+                Screen readers only announce changes inside a live region that
+                is already on the page, so this stays rendered and only its
+                text changes. The button shows the same status visually.
+              */}
+              <p role="status" className="visually-hidden">
+                {isSubmitting ? "Sending…" : ""}
+              </p>
             </form>
           </article>
         </section>
