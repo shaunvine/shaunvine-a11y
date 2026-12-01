@@ -16,6 +16,9 @@ require("dotenv").config({
       {
         resolve: "gatsby-plugin-webpack-bundle-analyser-v2",
         options: {
+          // Only "npm run analyze" sets ANALYZE, so normal and Netlify builds
+          // don't publish report.html.
+          disable: process.env.ANALYZE !== "true",
           analyzerMode: "static",
           reportFilename: "report.html",
           openAnalyzer: false,

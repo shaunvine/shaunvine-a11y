@@ -62,6 +62,7 @@ npm install
 npm run develop   # http://localhost:8000
 npm run build     # production build (uses .env.production)
 npm run serve     # preview the production build at http://localhost:9000
+npm run analyze   # clean build that writes a bundle report to public/report.html
 ```
 
 In development, the site uses Contentful's Preview API so that draft content appears. Production builds use the Delivery API, so only published content appears.
