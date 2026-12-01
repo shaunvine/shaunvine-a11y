@@ -1717,24 +1717,13 @@ svg.logo {
 /* End Services Page */
 
 /*#########*/
-/* How I work (Services page) */
+/* How I work (About page) */
 /*#########*/
 /* Two parts under one heading: "My process" (five numbered steps) and
    "What I test" (four cards). Mobile first, em breakpoints only, so the layout
    follows the user's text size (WCAG 1.4.4). Everything is sized in rem/em and
    uses minmax(0, 1fr) columns plus overflow-wrap, so at 320px, 200% zoom or
    "Very large" text nothing is clipped or runs off the edge (1.4.10). */
-/* The shared header is centered; on the left-aligned Services page it reads
-   better flush left, like the page's own header. */
-.how-i-work .section-header {
-  margin-inline: 0;
-}
-
-.how-i-work .section-intro {
-  margin: 0;
-  text-align: left;
-}
-
 .how-i-work__subheading {
   margin: 3rem 0 1.5rem;
   padding-bottom: 0.5rem;

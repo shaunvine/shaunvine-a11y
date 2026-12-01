@@ -4,6 +4,7 @@ import Layout from "../components/Layout"
 import { StaticImage } from "gatsby-plugin-image"
 import ClientTestimonials from "../components/ClientTestimonials"
 import OutdoorImages from "../components/OutdoorImages"
+import HowIWork from "../components/HowIWork"
 import Skills from "../components/Skills"
 
 const About = () => {
@@ -44,6 +45,8 @@ const About = () => {
             />
           </div>
         </section>
+
+        <HowIWork />
 
         <section
           className="about-experience"
