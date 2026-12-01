@@ -1287,31 +1287,53 @@ svg.logo {
   margin: 0;
 }
 
-/* Always underlined (2px, offset 3px), in the card's text colour. margin-top:
-   auto pins the link to the bottom, so links line up across a row. align-self
-   keeps the clickable area to the words, not the whole card width. */
-.finding-card__link {
-  align-self: flex-start;
-  margin-top: auto;
-  font-weight: 700;
+/* The whole card is one link: the title link's ::after is stretched over the
+   card (the card is position: relative), the same pattern as .blog-card. The
+   link is underlined like every other link (2px, offset 3px), in the card's
+   text colour so the approved contrast pairing never changes. */
+.finding-card__title a {
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
-/* Hover thickens the underline; the colour stays, so the approved contrast
-   pairing is never changed. */
-.finding-card__link:hover {
+.finding-card__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Hovering anywhere on the card thickens the title underline. */
+.finding-card:hover .finding-card__title a {
   text-decoration-thickness: 4px;
 }
 
-/* currentColor is the card's text colour, so the ring has the same contrast
-   as the text on every card (at least 4.88:1; 3:1 is required). It sits
-   inside the card's padding and no ancestor clips it. */
-.finding-card__link:focus-visible {
+/* Focus ring around the whole card: the link's own outline is replaced by one
+   on its stretched ::after. currentColor is the card's text colour, so the
+   ring has the same contrast as the text on every card (at least 4.88:1; 3:1
+   is required). The lift and shadow come from the shared rules in the Work
+   section (:focus-within). */
+.finding-card__title a:focus-visible {
+  outline: none;
+}
+
+.finding-card__title a:focus-visible::after {
   outline: 3px solid currentColor;
   outline-offset: 3px;
+}
+
+/* "Read the finding": a visual cue, not a link (aria-hidden in the markup), so
+   it is bold but not underlined. margin-top: auto pins it to the bottom so
+   cues line up across a row. The arrow is decorative: the empty alt text after
+   the slash keeps it out of any accessible name. */
+.finding-card__cue {
+  margin: auto 0 0;
+  font-weight: 700;
+}
+
+.finding-card__cue::after {
+  content: " \2192" / "";
 }
 
 /* End Accessibility Findings */
@@ -2780,19 +2802,24 @@ a.react {
 /* The hard ink shadow change is not movement, so it applies for everyone. The
    same cue is given to keyboard users through :focus-within. */
 .project:hover,
-.project:focus-within {
+.project:focus-within,
+.finding-card:hover,
+.finding-card:focus-within {
   box-shadow: 6px 6px 0 var(--color-ink);
 }
 
 /* The lift and its transition only exist when the user has not asked for
    reduced motion (WCAG 2.3.3). With "Reduce motion" on, the card never moves. */
 @media (prefers-reduced-motion: no-preference) {
-  .project {
+  .project,
+  .finding-card {
     transition: var(--transition);
   }
 
   .project:hover,
-  .project:focus-within {
+  .project:focus-within,
+  .finding-card:hover,
+  .finding-card:focus-within {
     transform: translateY(-2px);
   }
 }

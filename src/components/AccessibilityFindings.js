@@ -97,19 +97,20 @@ const AccessibilityFindings = ({ showHeader = true, limit }) => {
 
               <p className="finding-card__category">{finding.category}</p>
 
-              <h3 className="finding-card__title">{finding.title}</h3>
+              {/* The one link on the card. Its ::after is stretched over the
+                  whole card in CSS, so the card is one click target, and its
+                  accessible name is just the title. */}
+              <h3 className="finding-card__title">
+                <Link to={`/findings/${finding.slug}`}>{finding.title}</Link>
+              </h3>
 
               <p className="finding-card__summary">{finding.summary}</p>
 
-              {/* Visible text plus a visually hidden title, so the link name
-                  starts with the visible words and is unique in a links list */}
-              <Link
-                to={`/findings/${finding.slug}`}
-                className="finding-card__link"
-              >
+              {/* Visual cue only, not a second link. Hidden from screen
+                  readers because the link above already says it. */}
+              <p className="finding-card__cue" aria-hidden="true">
                 Read the finding
-                <span className="sr-only">: {finding.title}</span>
-              </Link>
+              </p>
             </article>
           )
         })}
