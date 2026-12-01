@@ -32,5 +32,6 @@ export const Head = ({ location }) => (
     description="Thank you for contacting me. Your form has been successfully sent. I generally answer within one business day."
     image="/images/shaun-vine-portfolio.jpg"
     pathname={location?.pathname}
+    noindex
   />
 )

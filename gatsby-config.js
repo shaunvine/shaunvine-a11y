@@ -58,7 +58,8 @@ require("dotenv").config({
         options: {
           // The blog is for friends and family: keep it out of the sitemap.
           // Matching uses minimatch globs, so "/blog/*" covers every post.
-          excludes: [`/blog`, `/blog/*`],
+          // The thank-you page is only reached by sending the Contact form.
+          excludes: [`/blog`, `/blog/*`, `/thankyou`],
         },
       },
     ],
