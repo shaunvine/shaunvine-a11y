@@ -13,9 +13,8 @@ const Navbar = () => {
   // NEW: close menu automatically on route change
   const location = useLocation()
 
-  // NEW: refs for focus management (accessibility polish)
+  // Used to return focus to the menu button when Escape closes the menu.
   const menuButtonRef = useRef(null)
-  const firstLinkRef = useRef(null)
 
   // NEW: clearer class handling
   const navLinksClass = useMemo(
@@ -31,18 +30,9 @@ const Navbar = () => {
     setShow(false)
   }, [location.pathname])
 
-  // NEW: focus management (improved)
-  // When menu opens, move focus into it.
-  // When menu closes, do NOT force focus anywhere, except when closed with
-  // Escape (see handleKeyDown), which returns focus to the menu button.
-  useEffect(() => {
-    if (!show) return
-
-    requestAnimationFrame(() => {
-      firstLinkRef.current?.focus()
-    })
-  }, [show])
-
+  // The menu is a disclosure that pushes the page down, not an overlay. Focus
+  // stays on the button when it opens, and Tab moves on to the links (next in
+  // the DOM) and then into the page, so there is no focus trap.
   // Escape closes the open menu. Focus goes back to the menu button first,
   // because the links are about to be hidden and focus must not be lost.
   const handleKeyDown = event => {
@@ -130,7 +120,6 @@ const Navbar = () => {
             to="/work"
             className="nav-link"
             onClick={closeMenu}
-            ref={firstLinkRef} // focus target when mobile menu opens
           >
             Work
           </Link>
