@@ -2139,6 +2139,22 @@ a.react {
   padding-inline: clamp(0.25rem, calc(50vw - 9.25rem), 0.75rem);
 }
 
+/* Shown above the Send button when a message fails to send. Not .form-alert,
+   which capitalizes every word. Terracotta on white is 5.79:1; the dark blue
+   link on white is 11.90:1. */
+.form-send-error {
+  color: var(--form-alert);
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+.form-send-error a {
+  color: var(--link-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
 /* End Contact Page */
 
 /*#########*/
