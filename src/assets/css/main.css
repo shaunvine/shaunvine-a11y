@@ -2665,13 +2665,19 @@ a.react {
   z-index: 1000;
   transform: translateY(-100%);
   transition: transform 0.2s ease;
-  border-radius: 0 0 4px 4px;
+  border-radius: 4px;
   text-decoration: none;
 }
 
+/* When focused, sit below the iPhone status bar / notch (WCAG 2.4.11) and
+   clear of the side insets in landscape. env() is 0 where there is no inset,
+   so desktop gets a plain 0.5rem gap. Hidden state stays at top: 0, shifted
+   fully off-screen by the transform. */
 .skip-link:focus,
 .skip-link:active,
 .skip-link:focus-visible {
+  top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+  left: calc(env(safe-area-inset-left, 0px) + 0.5rem);
   transform: translateY(0);
   outline: 3px solid var(--focus-color);
   outline-offset: 3px;
