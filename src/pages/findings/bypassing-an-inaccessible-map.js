@@ -56,7 +56,7 @@ const BypassingInaccessibleMapPage = () => {
               Accessibility Quick Check
             </p>
 
-            <h1 className="finding-detail__title">
+            <h1 className="section-title finding-detail__title">
               Bypassing an Inaccessible Map
             </h1>
 

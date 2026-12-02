@@ -107,7 +107,7 @@ const CustomFormValidationPage = () => {
               Accessibility Quick Check
             </p>
 
-            <h1 className="finding-detail__title">Custom Form Validation</h1>
+            <h1 className="section-title finding-detail__title">Custom Form Validation</h1>
 
             <p className="finding-detail__summary">
               Native browser validation fires one alert at a time and breaks

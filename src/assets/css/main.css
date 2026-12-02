@@ -1385,8 +1385,8 @@ svg.logo {
   color: var(--color-terracotta);
 }
 
+/* Size, the vw cap and the dots come from the shared .section-title rule. */
 .finding-detail__title {
-  font-size: var(--font-size-section-title);
   color: var(--hero-h1-color); /* ink on cream is 13.32:1 */
   margin-bottom: 1rem;
 }

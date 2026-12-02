@@ -13,7 +13,7 @@ const SkipToMainContentPage = () => {
               Accessibility Quick Check
             </p>
 
-            <h1 className="finding-detail__title">Skip to Main Content</h1>
+            <h1 className="section-title finding-detail__title">Skip to Main Content</h1>
 
             <p className="finding-detail__summary">
               A practical accessibility review showing how skip links help
