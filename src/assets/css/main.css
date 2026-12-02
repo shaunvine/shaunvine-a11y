@@ -247,8 +247,17 @@ section {
 .section-title {
   font-size: min(var(--font-size-section-title), 15vw);
   overflow-wrap: break-word;
-  text-emphasis: open;
-  text-emphasis-position: under;
+}
+
+/* Decorative dots under the title, from 48em up only. On a phone a wrapped
+   heading gets a row of dots under every line, which is clutter. They are
+   drawn by the browser as part of the text, so screen readers never announce
+   them. em, so the breakpoint follows the user's text size (WCAG 1.4.4). */
+@media (min-width: 48em) {
+  .section-title {
+    text-emphasis: open;
+    text-emphasis-position: under;
+  }
 }
 
 small {
