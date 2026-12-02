@@ -35,20 +35,25 @@ const ExternalLink = ({
 
   let content
   if (isText) {
-    // Keep the last word and the icon together so the icon can never sit
-    // alone at the start of a new line.
+    // Keep the last character and the icon together, so the icon can never sit
+    // alone at the start of a new line. Everything before it can still break,
+    // so one very long word can't push the page wider than the screen at large
+    // text sizes (WCAG 1.4.4, 1.4.10). With no break opportunity between the
+    // letters, the word still wraps as a whole unless it can't fit on a line.
     const trimmed = children.trimEnd()
-    const lastSpace = trimmed.lastIndexOf(" ")
-    const head = trimmed.slice(0, lastSpace + 1)
-    const lastWord = trimmed.slice(lastSpace + 1)
+    const head = trimmed.slice(0, -1)
+    const lastChar = trimmed.slice(-1)
+    // The wrapper span matters: some links are flex containers (the footer
+    // LinkedIn link), and without it the text before the last character and
+    // the nowrap span would become two separate flex items with a gap.
     content = (
-      <>
+      <span>
         {head}
         <span className="external-link__nowrap">
-          {lastWord}
+          {lastChar}
           <Icon />
         </span>
-      </>
+      </span>
     )
   } else {
     // Rich text or an icon: we can't split a "last word", so a word joiner
@@ -69,7 +74,7 @@ const ExternalLink = ({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={className}
+      className={className ? `external-link ${className}` : "external-link"}
       aria-label={label}
       {...rest}
     >
