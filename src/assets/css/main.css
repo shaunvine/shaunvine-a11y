@@ -803,6 +803,10 @@ svg.logo {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 2rem 0 3rem;
+  /* Lets .hero-heading ask how wide this box is compared with the user's text
+     size (see the @container rule after .hero-heading). The width is set
+     above, not by the content, so inline-size containment changes nothing. */
+  container: hero / inline-size;
 }
 
 .hero__text {
@@ -837,16 +841,34 @@ svg.logo {
 
 .hero-heading {
   margin: 0;
+  /* .hero__text is a flex column, so without this the heading grows to its
+     widest word and runs past the column, where .hero's overflow-x: clip hides
+     it ("Developer." cut off). max-width keeps it in the column, so
+     overflow-wrap can break the word as a last resort instead (1.4.4 / 1.4.10). */
+  max-width: 100%;
   /* Grows with the screen, capped at 4.25rem. The floor is 2.5rem (follows
-     the user's text size) but never more than 12vw, so with very large text
-     on a narrow screen the longest word ("Developer.") still fits the
-     column instead of being clipped. At normal text size the floor is the
-     same as before on screens 334px wide and up. */
+     the user's text size) but never more than 12vw. */
   font-size: clamp(min(2.5rem, 12vw), 6vw, 4.25rem);
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--hero-h1-color); /* ink on cream is 13.32:1 */
-  overflow-wrap: break-word; /* never wider than the screen (1.4.10) */
+  overflow-wrap: anywhere; /* never wider than the column, whatever the text size */
+}
+
+/* Enlarged text on a narrow screen. Browsers differ: Chrome's font size
+   setting only moves rem, but Firefox "Zoom text only" also enlarges sizes
+   written in vw, so 12vw alone can make "Developer." wider than the column.
+   An em media query can't see text-only zoom (it stays at the default size),
+   but a container query compares the box's width with rem, which does follow
+   the text size: the box is narrower than 15rem only when the text is about
+   1.2x or more at a 320px screen (about 1.4x at 375px, 1.8x at 480px). Then
+   the heading drops to a size where "Developer." (about 4.6 times the font
+   size wide) fits the column at 200%. At the default text size this never
+   applies, and wide screens keep the current size. */
+@container hero (max-width: 15rem) {
+  .hero-heading {
+    font-size: 1.5rem;
+  }
 }
 
 .hero-line {
@@ -2011,8 +2033,22 @@ a.react {
   padding-top: 3rem;
 }
 
+/* The h1 holds both parts: the large "404" (a span) and the words "Page not
+   found" at the size the old h3 had. */
 .error-page h1 {
-  font-size: 9rem;
+  font-size: var(--font-size-h3);
+}
+
+.error-page__code {
+  display: block;
+  /* 4rem to 9rem, following the screen width in between. The floor is in rem
+     so it follows the text size; the 22vw part is low enough that, where a
+     browser also enlarges vw sizes (Firefox "Zoom text only"), "404" at 200%
+     still fits 320px. From about 650px wide up this is the old 9rem. */
+  font-size: clamp(4rem, 22vw, 9rem);
+  line-height: var(--heading-line-height);
+  max-width: 100%;
+  overflow-wrap: anywhere; /* last resort at extreme zoom: wrap, never clip */
 }
 /* End Error Page */
 
