@@ -148,6 +148,10 @@ const ContactForm = () => {
           </article>
 
           <article>
+            {/* Plain-text note instead of asterisks: every field is required,
+                so there is nothing to tell apart (WCAG 3.3.2). Each field also
+                has required and aria-required, so screen readers announce it. */}
+            <p>All fields are required.</p>
             {/*
               noValidate turns off the browser's built-in validation popups.
               We handle all validation ourselves so the experience is
@@ -161,13 +165,14 @@ const ContactForm = () => {
               {/* ---- Name ---- */}
               <div className="form-row">
                 <label htmlFor="name">
-                  your name<sup aria-hidden="true">*</sup>
+                  your name
                 </label>
                 <input
                   ref={nameRef}
                   type="text"
                   name="name"
                   id="name"
+                  autoComplete="name"
                   placeholder="Your Name"
                   value={formData.name}
                   onChange={handleChange}
@@ -190,13 +195,14 @@ const ContactForm = () => {
               {/* ---- Email ---- */}
               <div className="form-row">
                 <label htmlFor="email">
-                  your email<sup aria-hidden="true">*</sup>
+                  your email
                 </label>
                 <input
                   ref={emailRef}
                   type="email"
                   name="email"
                   id="email"
+                  autoComplete="email"
                   placeholder="Your Email"
                   value={formData.email}
                   onChange={handleChange}
@@ -215,7 +221,7 @@ const ContactForm = () => {
               {/* ---- Message ---- */}
               <div className="form-row">
                 <label htmlFor="message">
-                  your message<sup aria-hidden="true">*</sup>
+                  your message
                 </label>
                 <textarea
                   ref={messageRef}
