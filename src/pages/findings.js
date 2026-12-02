@@ -16,7 +16,7 @@ const FindingsPage = () => {
           </p>
         </header>
 
-        <AccessibilityFindings showHeader={false} />
+        <AccessibilityFindings showHeader={false} headingLevel={2} />
       </div>
     </Layout>
   )

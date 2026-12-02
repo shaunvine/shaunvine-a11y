@@ -62,7 +62,13 @@ const CARD_STYLES = [
   { color: "pink", shape: "quarter" },
 ]
 
-const AccessibilityFindings = ({ showHeader = true, limit }) => {
+// headingLevel is the level of each card title. Only 2 to 6 are allowed (an h1
+// belongs to the page title); anything else falls back to 3. The homepage uses
+// the default because its section heading is an h2; /findings passes 2 because
+// its page h1 is directly above the cards.
+const AccessibilityFindings = ({ showHeader = true, limit, headingLevel = 3 }) => {
+  const level = Number.isInteger(headingLevel) && headingLevel >= 2 && headingLevel <= 6 ? headingLevel : 3
+  const CardHeading = `h${level}`
   const visibleFindings = limit ? findings.slice(0, limit) : findings
   return (
     <section
@@ -100,9 +106,9 @@ const AccessibilityFindings = ({ showHeader = true, limit }) => {
               {/* The one link on the card. Its ::after is stretched over the
                   whole card in CSS, so the card is one click target, and its
                   accessible name is just the title. */}
-              <h3 className="finding-card__title">
+              <CardHeading className="finding-card__title">
                 <Link to={`/findings/${finding.slug}`}>{finding.title}</Link>
-              </h3>
+              </CardHeading>
 
               <p className="finding-card__summary">{finding.summary}</p>
 
