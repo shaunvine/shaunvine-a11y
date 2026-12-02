@@ -3179,6 +3179,9 @@ a.react {
    on hover (5.79:1 on white, and the underline thickens so hover is not shown
    by colour alone). Focus uses currentColor so the ring matches the text. */
 .richtext-link {
+  /* A long link word may break rather than run off the screen (WCAG 1.4.10).
+     It only breaks when it can't fit on a line by itself. */
+  overflow-wrap: anywhere;
   color: var(--link-text);
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -3465,7 +3468,15 @@ ul.pricing-service-includes-list {
    EXTERNAL LINK (new-tab icon, see ExternalLink.js)
    ============================================================ */
 
-/* Last word + icon never separate, so the icon can't wrap onto its own line */
+/* Long link text may break rather than overflow at large text sizes or 320px
+   (WCAG 1.4.4, 1.4.10). anywhere only breaks a word that can't fit on a line
+   by itself, so normal wrapping is unchanged. */
+.external-link {
+  overflow-wrap: anywhere;
+}
+
+/* Last character + icon never separate, so the icon can't wrap onto its own
+   line */
 .external-link__nowrap {
   white-space: nowrap;
 }
