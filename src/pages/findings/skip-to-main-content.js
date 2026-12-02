@@ -10,7 +10,7 @@ const SkipToMainContentPage = () => {
         <article className="finding-detail__article">
           <header className="finding-detail__header">
             <p className="finding-detail__category">
-              Accessibility Quick Check
+              Accessibility quick check
             </p>
 
             <h1 className="section-title finding-detail__title">Skip to Main Content</h1>

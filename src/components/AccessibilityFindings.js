@@ -4,7 +4,7 @@ import { Link } from "gatsby"
 const findings = [
   {
     slug: "skip-to-main-content",
-    category: "Accessibility Quick Check",
+    category: "Accessibility quick check",
     title: "Skip to Main Content",
     summary:
       "A quick review of how skip links improve keyboard navigation and help users reach page content faster.",
@@ -13,7 +13,7 @@ const findings = [
 
   {
     slug: "unlabelled-slider",
-    category: "Accessibility Quick Check",
+    category: "Accessibility quick check",
     title: "Fixing an Unlabeled Slider",
     summary:
       "A review of an accessibility issue where a decade slider exposed its value but lacked an accessible name, making its purpose unclear to screen reader users.",
@@ -23,7 +23,7 @@ const findings = [
 
   {
     slug: "bypassing-an-inaccessible-map",
-    category: "Accessibility Quick Check",
+    category: "Accessibility quick check",
     title: "Bypassing an Inaccessible Map",
     summary:
       "Google Maps markers are not fully keyboard accessible. This review shows how one site provides a keyboard-accessible alternative so users are not left behind.",
@@ -33,7 +33,7 @@ const findings = [
 
   {
     slug: "custom-form-validation",
-    category: "Accessibility Quick Check",
+    category: "Accessibility quick check",
     title: "Custom Form Validation",
     summary:
       "Native browser validation fires one alert at a time and breaks focus management. This review shows how custom JavaScript validation fixes the experience for keyboard users.",
@@ -43,7 +43,7 @@ const findings = [
 
   {
     slug: "search-popup-keyboard-support",
-    category: "Accessibility Quick Check",
+    category: "Accessibility quick check",
     title: "Fixing an Unreachable Search Field",
     summary:
       "A search popup opens with the keyboard, but focus never reaches the search field — leaving the search feature unusable without a mouse. A look at why this fails WCAG 2.1.1 rather than the keyboard-trap criterion it resembles.",

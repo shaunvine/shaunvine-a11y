@@ -8,7 +8,7 @@
 // `video` is the file whose width and height the cover is generated at.
 // Keep `title` identical to the <h1> on the finding's page.
 
-const CATEGORY = "Accessibility finding"
+const CATEGORY = "Accessibility quick check"
 
 module.exports = [
   {
