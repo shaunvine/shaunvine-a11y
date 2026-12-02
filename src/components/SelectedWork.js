@@ -33,7 +33,7 @@ const SelectedWork = () => {
 
   return (
     <section className="selected-work" aria-labelledby="selected-work-heading">
-      <div className="section-header section-header--center">
+      <div className="section-header">
         <h2 id="selected-work-heading" className="section-title">
           Selected work
         </h2>

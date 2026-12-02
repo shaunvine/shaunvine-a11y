@@ -52,7 +52,7 @@ const About = () => {
           className="about-experience"
           aria-labelledby="about-experience-heading"
         >
-          <div className="section-header section-header--center">
+          <div className="section-header">
             <h2 id="about-experience-heading" className="section-title">
               Experience
             </h2>

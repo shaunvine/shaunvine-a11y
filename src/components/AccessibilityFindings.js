@@ -71,7 +71,7 @@ const AccessibilityFindings = ({ showHeader = true, limit }) => {
       aria-labelledby={showHeader ? "findings-heading" : undefined}
     >
       {showHeader && (
-        <div className="section-header section-header--center">
+        <div className="section-header">
           <h2 id="findings-heading" className="section-title">Accessibility findings</h2>
 
           <p className="section-intro">

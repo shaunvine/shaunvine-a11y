@@ -60,7 +60,7 @@ const testingMethods = [
 const HowIWork = () => {
   return (
     <section className="how-i-work" aria-labelledby="how-i-work-heading">
-      <div className="section-header section-header--center">
+      <div className="section-header">
         <h2 id="how-i-work-heading" className="section-title">
           How I work
         </h2>

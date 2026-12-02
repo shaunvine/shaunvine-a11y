@@ -41,7 +41,7 @@ const OutdoorImages = () => {
 
   return (
     <section aria-labelledby="about-outdoors-heading">
-      <div className="section-header section-header--center">
+      <div className="section-header">
         <h2 id="about-outdoors-heading" className="section-title">
           Away from the screen
         </h2>

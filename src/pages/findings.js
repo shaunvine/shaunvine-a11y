@@ -10,7 +10,7 @@ const FindingsPage = () => {
         <header className="findings-page__header">
           <h1 className="section-title">Accessibility findings</h1>
 
-          <p className="findings-page__intro">
+          <p className="section-intro">
             Short accessibility and QA reviews demonstrating common issues and
             practical testing techniques.
           </p>

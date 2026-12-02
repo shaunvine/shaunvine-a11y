@@ -43,7 +43,7 @@ const Blog = ({ data }) => {
         <header className="blog-header">
           <div className="blog-header__text">
             <h1 className="section-title">Blog</h1>
-            <p className="blog-header__intro">
+            <p className="section-intro">
               Travel notes, surf trips and the occasional work post.
             </p>
           </div>

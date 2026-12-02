@@ -25,7 +25,7 @@ const ClientTestimonials = () => {
       aria-labelledby="client-testimonials-heading"
     >
       <div className="client-testimonials__container">
-        <div className="section-header section-header--center">
+        <div className="section-header">
           <h2 id="client-testimonials-heading" className="section-title">
             Client feedback
           </h2>

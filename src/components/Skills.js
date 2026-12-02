@@ -3,7 +3,7 @@ import React from "react"
 const Skills = () => {
   return (
     <section className="skills-hero" aria-labelledby="skills-heading">
-      <div className="section-header section-header--center">
+      <div className="section-header">
         <h2 id="skills-heading" className="section-title">
           Skills and tools
         </h2>
