@@ -1,9 +1,10 @@
 import React from "react"
 import SEOmeta from "../components/SEOmeta"
-import { graphql, Link } from "gatsby"
+import { graphql } from "gatsby"
 import { GatsbyImage, getImage } from "gatsby-plugin-image"
 import Layout from "../components/Layout"
 import ExternalLink from "../components/ExternalLink"
+import BackLink from "../components/BackLink"
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer"
 import { FaArrowRight } from "react-icons/fa"
 import { extractTextFromRaw } from "../utils/extractTextFromRaw"
@@ -47,15 +48,13 @@ const ProjectTemplate = ({ data, location }) => {
   const backLink = fromTag
     ? `/work?tag=${encodeURIComponent(fromTag)}`
     : "/work"
-  const backLabel = fromTag ? `← Back to ${fromTag}` : "← Back to Work"
+  const backLabel = fromTag ? `Back to ${fromTag}` : "Back to Work"
 
   return (
     <Layout>
       <div className="page">
         <div className="project-page">
-          <Link to={backLink} className="project-back-link">
-            {backLabel}
-          </Link>
+          <BackLink to={backLink} label={backLabel} />
           {/* Hero */}
           <section className="project-hero">
             <span className="frame">

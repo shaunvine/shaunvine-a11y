@@ -6,6 +6,7 @@ import { BLOCKS } from "@contentful/rich-text-types"
 import SEOmeta from "../../components/SEOmeta"
 import Layout from "../../components/Layout"
 import ExternalLink from "../../components/ExternalLink"
+import BackLink from "../../components/BackLink"
 
 // Same chip colors as the blog index (approved pairings, see main.css).
 const CATEGORY_CLASS = {
@@ -111,9 +112,7 @@ const BlogPostTemplate = ({ data }) => {
       <div className="page blog-post-page">
         <article className="blog-post">
           <header className="blog-post__header">
-            <Link to="/blog" className="project-back-link">
-              <span aria-hidden="true">← </span>All posts
-            </Link>
+            <BackLink to="/blog" label="All posts" />
             <p className="blog-card__meta">
               <span
                 className={`blog-chip ${

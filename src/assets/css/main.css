@@ -2979,19 +2979,15 @@ a.react {
   padding: 2rem 0;
 }
 
-/* ============================================================
-   PROJECT DETAIL PAGE
-   ============================================================ */
-
-.project-page {
-  padding-bottom: 4rem;
-}
+/*#########*/
+/* Back link (BackLink.js: project, findings and blog pages) */
+/*#########*/
 
 /* Back link: the site link style (always underlined, 2px, offset 3px). Dark
    blue on cream is 10.03:1; terracotta on hover is 4.88:1 and the underline
    thickens too. min-height gives a 44px target (WCAG 2.5.8). Focus ring uses
    currentColor. */
-.project-back-link {
+.back-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -3003,14 +2999,24 @@ a.react {
   text-underline-offset: 3px;
 }
 
-.project-back-link:hover {
+.back-link:hover {
   color: var(--link-hover-text);
   text-decoration-thickness: 4px;
 }
 
-.project-back-link:focus-visible {
+.back-link:focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 3px;
+}
+
+/* End Back link */
+
+/* ============================================================
+   PROJECT DETAIL PAGE
+   ============================================================ */
+
+.project-page {
+  padding-bottom: 4rem;
 }
 
 /* Hero: white surface, 4px ink border, square corners, no shadow (the same
@@ -3720,7 +3726,7 @@ ul.pricing-service-includes-list {
 /* Blog post (/blog/<slug>) */
 /*#########*/
 
-/* Reuses .project-back-link, .blog-card__meta and .blog-chip* from the
+/* Reuses .back-link, .blog-card__meta and .blog-chip* from the
    sections above and below. The header sits at the page width; the text
    column is narrower (42rem) so lines stay a comfortable length. */
 .blog-post__header {
@@ -3731,7 +3737,7 @@ ul.pricing-service-includes-list {
   margin-bottom: 2.5rem;
 }
 
-.blog-post__header .project-back-link,
+.blog-post__header .back-link,
 .blog-post__header .blog-card__meta {
   margin: 0;
 }

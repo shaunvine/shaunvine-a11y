@@ -1,5 +1,6 @@
 import React from "react"
 import Layout from "../../components/Layout"
+import BackLink from "../../components/BackLink"
 import SEOmeta from "../../components/SEOmeta"
 import Transcript from "../../components/Transcript"
 import ExternalLink from "../../components/ExternalLink"
@@ -102,6 +103,7 @@ const CustomFormValidationPage = () => {
     <Layout>
       <div className="page finding-detail">
         <article className="finding-detail__article">
+          <BackLink to="/findings" label="Back to Findings" />
           <header className="finding-detail__header">
             <p className="finding-detail__category">
               Accessibility quick check
