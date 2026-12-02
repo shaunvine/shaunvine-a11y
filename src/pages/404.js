@@ -5,15 +5,24 @@ import Layout from "../components/Layout"
 const Error = () => {
   return (
     <Layout>
-      <SEOmeta title="Error" />
-      <main className="error-page">
+      <div className="error-page">
         <section>
-          <h1>404</h1>
-          <h3>page not found</h3>
+          {/* One h1 that reads "404: Page not found" to a screen reader. The
+              big "404" is a span so it can be styled separately, and the
+              colon is visually hidden because the layout already separates
+              the two parts. */}
+          <h1>
+            <span className="error-page__code">
+              404<span className="visually-hidden">:</span>
+            </span>{" "}
+            Page not found
+          </h1>
         </section>
-      </main>
+      </div>
     </Layout>
   )
 }
 
 export default Error
+
+export const Head = () => <SEOmeta title="Page not found" />

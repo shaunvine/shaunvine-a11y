@@ -22,12 +22,13 @@ const query = graphql`
 const OutdoorImages = () => {
   const data = useStaticQuery(query)
 
-  // Replace these alt texts with your real descriptions
   const ALT = {
-    "outdoors-01": "Shaun hiking in the mountains in winter conditions",
+    "outdoors-01":
+      "Shaun carving a toe-side turn on a red snowboard, with snow-covered trees behind him.",
     "outdoors-02":
-      "Landscape photo from an outdoor trip with mountains in the distance",
-    "outdoors-03": "Group outdoors photo during an alpine hike",
+      "Shaun snowboarding down a groomed run under a deep blue sky, with frosted trees along the ridge.",
+    "outdoors-03":
+      "Shaun snowboarding down a steep, snowy slope above a valley of forested mountains.",
   }
 
   const outdoors = data.allFile.nodes.map(node => ({
@@ -39,7 +40,12 @@ const OutdoorImages = () => {
   }))
 
   return (
-    <section>
+    <section aria-labelledby="about-outdoors-heading">
+      <div className="section-header">
+        <h2 id="about-outdoors-heading" className="section-title">
+          Away from the screen
+        </h2>
+      </div>
       <OutdoorList outdoors={outdoors} />
     </section>
   )

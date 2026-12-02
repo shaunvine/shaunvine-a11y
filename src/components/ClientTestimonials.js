@@ -25,31 +25,34 @@ const ClientTestimonials = () => {
       aria-labelledby="client-testimonials-heading"
     >
       <div className="client-testimonials__container">
-        <div className="section-header section-header--center">
-          <h2
-            id="client-testimonials-heading"
-            className="section-title section-title-testimonials"
-          >
-            Client Feedback
+        <div className="section-header">
+          <h2 id="client-testimonials-heading" className="section-title">
+            Client feedback
           </h2>
         </div>
 
         <div className="client-testimonials__grid">
           {testimonials.map(testimonial => (
-            <blockquote
+            <figure
               className="client-testimonials__card"
               key={testimonial.name}
             >
-              <p className="client-testimonials__highlight">
-                {testimonial.highlight}
-              </p>
+              <blockquote className="client-testimonials__blockquote">
+                <p className="client-testimonials__highlight">
+                  {testimonial.highlight}
+                </p>
 
-              <p className="client-testimonials__quote">{testimonial.quote}</p>
+                <p className="client-testimonials__quote">
+                  {testimonial.quote}
+                </p>
+              </blockquote>
 
-              <p className="client-testimonials__footer">
+              {/* The name sits outside the blockquote: it is not part of what
+                  was said. */}
+              <figcaption className="client-testimonials__footer">
                 <cite>{testimonial.name}</cite>
-              </p>
-            </blockquote>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

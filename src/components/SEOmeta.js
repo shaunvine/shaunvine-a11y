@@ -21,13 +21,14 @@ const SEOmeta = ({
   pathname = "/",
   lang = "en",
   includeJsonLd = false,
+  noindex = false,
 }) => {
   const { site } = useStaticQuery(query)
 
   const fallbackTitle = "Creative Technologist | Shaun Vine"
 
   const fallbackDescription =
-    "Creative Technologist specializing in accessibility, manual QA, CMS implementation, and web design. Helping teams ship better digital experiences."
+    "Creative Technologist specializing in manual QA with an accessibility focus, CMS support, and AI-assisted workflows. Practical, detail-oriented, remote-friendly."
 
   const siteTitle = site.siteMetadata.title || fallbackTitle
   const siteDescription =
@@ -81,6 +82,9 @@ const SEOmeta = ({
 
       {metaDescription && <meta name="description" content={metaDescription} />}
       <link rel="canonical" href={canonicalUrl} />
+      {/* The blog is for friends and family: ask search engines to skip it.
+          This only asks politely; anyone with the link can still read it. */}
+      {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       <meta property="og:title" content={pageTitle} />
       {metaDescription && (

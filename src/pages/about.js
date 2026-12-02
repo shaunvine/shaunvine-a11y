@@ -2,25 +2,25 @@ import React from "react"
 import SEOmeta from "../components/SEOmeta"
 import Layout from "../components/Layout"
 import { StaticImage } from "gatsby-plugin-image"
-import ClientTestimonils from "../components/ClientTestimonials"
+import ClientTestimonials from "../components/ClientTestimonials"
 import OutdoorImages from "../components/OutdoorImages"
+import HowIWork from "../components/HowIWork"
 import Skills from "../components/Skills"
 
 const About = () => {
   return (
     <Layout>
-      <main className="page about-page-redesign">
+      <div className="page about-page-redesign">
+        <header className="findings-page__header">
+          <h1 className="section-title">About</h1>
+        </header>
+
         <section className="about-intro">
           <div className="about-intro__content">
-            <p className="about-intro__eyebrow">About My Work</p>
-
-            <h1 className="about-intro__title">
-              Creative Technologist
-            </h1>
-
             <p>
-              I'm a CPACC-certified Accessibility Auditor and Manual QA
-              Specialist working remotely with teams across the US and beyond.
+              <strong>Hi, I'm Shaun.</strong> I'm a Manual QA Specialist with a
+              focus on accessibility, CPACC certified, working remotely with
+              teams across the US and beyond.
             </p>
 
             <p>
@@ -30,9 +30,9 @@ const About = () => {
             </p>
 
             <p>
-              My background combines accessibility testing, manual QA, content
-              engineering, CMS implementation, and collaboration with design and
-              development teams.
+              My background combines manual QA, accessibility testing, content
+              engineering, CMS implementation, AI-assisted development, and
+              collaboration with design and development teams.
             </p>
           </div>
 
@@ -46,11 +46,13 @@ const About = () => {
           </div>
         </section>
 
+        <HowIWork />
+
         <section
           className="about-experience"
           aria-labelledby="about-experience-heading"
         >
-          <div className="section-header section-header--center">
+          <div className="section-header">
             <h2 id="about-experience-heading" className="section-title">
               Experience
             </h2>
@@ -58,13 +60,15 @@ const About = () => {
 
           <div className="about-experience__grid">
             <article className="about-experience__card">
-              <h3>Professional Experience</h3>
+              <h3>Professional experience</h3>
 
-              <ul>
+              {/* role="list": Safari drops list semantics when bullets are
+                  removed in CSS */}
+              <ul role="list">
                 <li>TenGun Design — Content Engineer | QA Specialist</li>
                 <li>Designit / Rational — Content Engineer | QA Specialist</li>
                 <li>Freelance Website & Graphic Design</li>
-                <li>Front-End Website Development</li>
+                <li>Front-end website development</li>
               </ul>
             </article>
           </div>
@@ -72,12 +76,10 @@ const About = () => {
 
         <Skills />
 
-        <ClientTestimonils />
+        <ClientTestimonials />
 
-        <section>
-          <OutdoorImages />
-        </section>
-      </main>
+        <OutdoorImages />
+      </div>
     </Layout>
   )
 }
@@ -86,9 +88,9 @@ export default About
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="About Shaun Vine | Creative Technologist"
-    description="Creative Technologist with 8+ years of experience in accessibility, manual QA, CMS implementation, and web design. Working remotely with teams across the US and beyond."
-    image="/assets/images/services/shaun-vine-portfolio.jpg"
+    title="About"
+    description="Creative Technologist with 8+ years of experience in manual QA, accessibility testing, CMS implementation, and web design. Working remotely with teams across the US and beyond."
+    image="/assets/images/shaun-vine-portfolio.jpg"
     pathname={location?.pathname || "/about"}
     includeJsonLd={false}
   />

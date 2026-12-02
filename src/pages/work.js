@@ -20,7 +20,7 @@ export default Work
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Work and Projects | Shaun Vine"
+    title="Work"
     description="Explore a collection of professional projects spanning web design, QA, accessibility, and CMS work."
     pathname={location?.pathname}
   />

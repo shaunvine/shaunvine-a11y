@@ -1,8 +1,9 @@
 import React from "react"
 import Layout from "../../components/Layout"
+import BackLink from "../../components/BackLink"
 import SEOmeta from "../../components/SEOmeta"
 import Transcript from "../../components/Transcript"
-import { FaExternalLinkAlt } from "react-icons/fa"
+import ExternalLink from "../../components/ExternalLink"
 
 const transcriptContent = (
   <>
@@ -38,14 +39,10 @@ const transcriptContent = (
     <p>
       When a fix isn't possible, provide an equivalent alternative. This
       approach satisfies{" "}
-      <a
-        href="https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html"
-        target="_blank"
-        rel="noreferrer"
-      >
-        WCAG 2.4.1 — Bypass Blocks (Level A){" "}
-        <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-      </a>.
+      <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html">
+        WCAG 2.4.1 — Bypass Blocks (Level A)
+      </ExternalLink>
+      .
     </p>
   </>
 )
@@ -53,14 +50,15 @@ const transcriptContent = (
 const BypassingInaccessibleMapPage = () => {
   return (
     <Layout>
-      <main className="page finding-detail">
+      <div className="page finding-detail">
         <article className="finding-detail__article">
+          <BackLink to="/findings" label="Back to Findings" />
           <header className="finding-detail__header">
             <p className="finding-detail__category">
-              Accessibility Quick Check
+              Accessibility quick check
             </p>
 
-            <h1 className="finding-detail__title">
+            <h1 className="section-title finding-detail__title">
               Bypassing an Inaccessible Map
             </h1>
 
@@ -71,7 +69,7 @@ const BypassingInaccessibleMapPage = () => {
             </p>
 
             <a href="#transcript" className="finding-detail__transcript-link">
-              Read the full transcript ↓
+              Read the full transcript <span aria-hidden="true">↓</span>
             </a>
           </header>
 
@@ -79,9 +77,11 @@ const BypassingInaccessibleMapPage = () => {
             <div className="finding-detail__video-wrapper">
               <video
                 className="finding-detail__video"
+                width="1080"
+                height="1350"
                 controls
                 preload="metadata"
-                poster="/assets/video-covers/bypassing-an-inaccessible-map-cover.jpg"
+                poster="/assets/video-covers/bypassing-an-inaccessible-map.jpg"
               >
                 <source
                   src="/assets/videos/bypassing-an-inaccessible-map.mp4"
@@ -93,7 +93,7 @@ const BypassingInaccessibleMapPage = () => {
 
             <div className="finding-detail__content">
               <section className="finding-detail__section">
-                <h2>What Is It?</h2>
+                <h2>What is it?</h2>
                 <p>
                   Google Maps markers are not fully keyboard accessible — Tab
                   reaches one marker, then skips to the fullscreen button,
@@ -102,7 +102,7 @@ const BypassingInaccessibleMapPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Why It Matters</h2>
+                <h2>Why it matters</h2>
                 <p>
                   Keyboard users cannot access the same content as mouse users,
                   leaving the majority of map markers — and the results behind
@@ -111,18 +111,21 @@ const BypassingInaccessibleMapPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>How To Test</h2>
+                <h2>How to test</h2>
                 <ol className="finding-detail__steps">
                   <li>Load the page.</li>
                   <li>Use Tab to navigate into the map.</li>
                   <li>Count how many markers receive keyboard focus.</li>
                   <li>Check whether Tab skips past remaining markers.</li>
-                  <li>Confirm an accessible alternative exists to reach the same content.</li>
+                  <li>
+                    Confirm an accessible alternative exists to reach the same
+                    content.
+                  </li>
                 </ol>
               </section>
 
               <section className="finding-detail__section">
-                <h2>The Fix</h2>
+                <h2>The fix</h2>
                 <p>
                   When a third-party component cannot be made fully accessible,
                   provide an equivalent alternative. Here, a "Go to Results"
@@ -133,29 +136,32 @@ const BypassingInaccessibleMapPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>WCAG Reference</h2>
-                <ul className="finding-detail__skills">
+                <h2 id="wcag-reference-heading">WCAG reference</h2>
+                <ul
+                  className="finding-detail__list"
+                  role="list"
+                  aria-labelledby="wcag-reference-heading"
+                >
                   <li>
-                    <a
-                      href="https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      WCAG 2.4.1 — Bypass Blocks (Level A){" "}
-                      <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-                    </a>
+                    <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/bypass-blocks.html">
+                      WCAG 2.4.1 — Bypass Blocks (Level A)
+                    </ExternalLink>
                   </li>
                 </ul>
               </section>
 
               <section className="finding-detail__section">
-                <h2>Related Skills</h2>
+                <h2 id="related-skills-heading">Related skills</h2>
 
-                <ul className="finding-detail__skills">
-                  <li>Accessibility Testing</li>
-                  <li>Keyboard Navigation</li>
-                  <li>Screen Reader Support</li>
-                  <li>Manual QA</li>
+                <ul
+                  className="project-tools__list"
+                  role="list"
+                  aria-labelledby="related-skills-heading"
+                >
+                  <li className="project-tools__item">Accessibility Testing</li>
+                  <li className="project-tools__item">Keyboard Navigation</li>
+                  <li className="project-tools__item">Screen Reader Support</li>
+                  <li className="project-tools__item">Manual QA</li>
                 </ul>
               </section>
             </div>
@@ -163,7 +169,7 @@ const BypassingInaccessibleMapPage = () => {
 
           <Transcript transcript={transcriptContent} />
         </article>
-      </main>
+      </div>
     </Layout>
   )
 }
@@ -172,7 +178,7 @@ export default BypassingInaccessibleMapPage
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Bypassing an Inaccessible Map — Accessibility Finding"
+    title="Bypassing an Inaccessible Map"
     description="Google Maps markers are not fully keyboard accessible. This review shows how a map-based site provides a keyboard-accessible alternative so users are not left behind."
     pathname={location?.pathname}
   />

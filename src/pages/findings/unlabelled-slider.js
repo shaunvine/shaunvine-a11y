@@ -1,19 +1,21 @@
 import React from "react"
 import Layout from "../../components/Layout"
+import BackLink from "../../components/BackLink"
 import SEOmeta from "../../components/SEOmeta"
 import Transcript from "../../components/Transcript"
 
 const DecadeSliderAccessibilityPage = () => {
   return (
     <Layout>
-      <main className="page finding-detail">
+      <div className="page finding-detail">
         <article className="finding-detail__article">
+          <BackLink to="/findings" label="Back to Findings" />
           <header className="finding-detail__header">
             <p className="finding-detail__category">
-              Accessibility Quick Check
+              Accessibility quick check
             </p>
 
-            <h1 className="finding-detail__title">
+            <h1 className="section-title finding-detail__title">
               Fixing an Unlabeled Slider
             </h1>
 
@@ -28,9 +30,12 @@ const DecadeSliderAccessibilityPage = () => {
             <div className="finding-detail__video-wrapper">
               <video
                 className="finding-detail__video"
+                width="1080"
+                height="1350"
                 controls
+                aria-describedby="slider-video-description"
                 preload="metadata"
-                poster="/assets/video-covers/decade-slider-cover.jpg"
+                poster="/assets/video-covers/unlabelled-slider.jpg"
               >
                 <source
                   src="/assets/videos/decade-slider.mp4"
@@ -48,7 +53,7 @@ const DecadeSliderAccessibilityPage = () => {
 
             <div className="finding-detail__content">
               <section className="finding-detail__section">
-                <h2>What Is It?</h2>
+                <h2>What is it?</h2>
                 <p>
                   The decade slider already exposed its current value using
                   aria-valuetext, but it was missing an accessible name.
@@ -56,7 +61,7 @@ const DecadeSliderAccessibilityPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Why It Matters</h2>
+                <h2>Why it matters</h2>
                 <p>
                   Without an accessible name, assistive technologies can
                   identify the selected decade but not the purpose of the
@@ -65,7 +70,7 @@ const DecadeSliderAccessibilityPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>How To Test</h2>
+                <h2>How to test</h2>
                 <ol className="finding-detail__steps">
                   <li>Load the page.</li>
                   <li>Run Lighthouse or Axe.</li>
@@ -85,20 +90,24 @@ const DecadeSliderAccessibilityPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Related Skills</h2>
+                <h2 id="related-skills-heading">Related skills</h2>
 
-                <ul className="finding-detail__skills">
-                  <li>Accessibility Testing</li>
-                  <li>Screen Reader Support</li>
-                  <li>ARIA Labels</li>
-                  <li>Manual QA</li>
+                <ul
+                  className="project-tools__list"
+                  role="list"
+                  aria-labelledby="related-skills-heading"
+                >
+                  <li className="project-tools__item">Accessibility Testing</li>
+                  <li className="project-tools__item">Screen Reader Support</li>
+                  <li className="project-tools__item">ARIA Labels</li>
+                  <li className="project-tools__item">Manual QA</li>
                 </ul>
               </section>
             </div>
           </div>
           <Transcript />
         </article>
-      </main>
+      </div>
     </Layout>
   )
 }
@@ -107,7 +116,7 @@ export default DecadeSliderAccessibilityPage
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Fixing an Unlabeled Slider Accessibility Finding"
+    title="Fixing an Unlabeled Slider"
     description="A practical accessibility finding showing how adding an accessible name to a slider improves screen reader support."
     pathname={location?.pathname}
   />

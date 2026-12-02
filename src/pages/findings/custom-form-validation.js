@@ -1,8 +1,9 @@
 import React from "react"
 import Layout from "../../components/Layout"
+import BackLink from "../../components/BackLink"
 import SEOmeta from "../../components/SEOmeta"
 import Transcript from "../../components/Transcript"
-import { FaExternalLinkAlt } from "react-icons/fa"
+import ExternalLink from "../../components/ExternalLink"
 
 const transcriptContent = (
   <>
@@ -50,8 +51,8 @@ const transcriptContent = (
     </p>
 
     <p>
-      A dark-themed code card is shown, titled "contact.js — form element".
-      The form element is displayed with the <code>noValidate</code> attribute
+      A dark-themed code card is shown, titled "contact.js — form element". The
+      form element is displayed with the <code>noValidate</code> attribute
       highlighted. The voiceover states: "Step 1: Disable the browser alert.
       noValidate disables the browser alert."
     </p>
@@ -84,24 +85,14 @@ const transcriptContent = (
     </p>
     <ul>
       <li>
-        <a
-          href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html"
-          target="_blank"
-          rel="noreferrer"
-        >
-          WCAG 3.3.1 — Error Identification (Level A){" "}
-          <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-        </a>
+        <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html">
+          WCAG 3.3.1 — Error Identification (Level A)
+        </ExternalLink>
       </li>
       <li>
-        <a
-          href="https://www.w3.org/WAI/WCAG21/Understanding/error-suggestion.html"
-          target="_blank"
-          rel="noreferrer"
-        >
-          WCAG 3.3.3 — Error Suggestion (Level AA){" "}
-          <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-        </a>
+        <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/error-suggestion.html">
+          WCAG 3.3.3 — Error Suggestion (Level AA)
+        </ExternalLink>
       </li>
     </ul>
   </>
@@ -110,14 +101,15 @@ const transcriptContent = (
 const CustomFormValidationPage = () => {
   return (
     <Layout>
-      <main className="page finding-detail">
+      <div className="page finding-detail">
         <article className="finding-detail__article">
+          <BackLink to="/findings" label="Back to Findings" />
           <header className="finding-detail__header">
             <p className="finding-detail__category">
-              Accessibility Quick Check
+              Accessibility quick check
             </p>
 
-            <h1 className="finding-detail__title">Custom Form Validation</h1>
+            <h1 className="section-title finding-detail__title">Custom Form Validation</h1>
 
             <p className="finding-detail__summary">
               Native browser validation fires one alert at a time and breaks
@@ -126,7 +118,7 @@ const CustomFormValidationPage = () => {
             </p>
 
             <a href="#transcript" className="finding-detail__transcript-link">
-              Read the full transcript ↓
+              Read the full transcript <span aria-hidden="true">↓</span>
             </a>
           </header>
 
@@ -134,9 +126,11 @@ const CustomFormValidationPage = () => {
             <div className="finding-detail__video-wrapper">
               <video
                 className="finding-detail__video"
+                width="1080"
+                height="1350"
                 controls
                 preload="metadata"
-                poster="/assets/video-covers/form-validation-cover.jpg"
+                poster="/assets/video-covers/custom-form-validation.jpg"
               >
                 <source
                   src="/assets/videos/form-validation.mp4"
@@ -148,7 +142,7 @@ const CustomFormValidationPage = () => {
 
             <div className="finding-detail__content">
               <section className="finding-detail__section">
-                <h2>What Is It?</h2>
+                <h2>What is it?</h2>
                 <p>
                   Native browser form validation shows one alert at a time on
                   submit, with no styling, no focus management, and no way to
@@ -157,7 +151,7 @@ const CustomFormValidationPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>Why It Matters</h2>
+                <h2>Why it matters</h2>
                 <p>
                   Keyboard users depend on consistent focus management and
                   inline error messages to understand what went wrong and where
@@ -166,26 +160,30 @@ const CustomFormValidationPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>How To Test</h2>
+                <h2>How to test</h2>
                 <ol className="finding-detail__steps">
                   <li>Tab through the form without entering any values.</li>
                   <li>Press Enter or click Submit.</li>
-                  <li>Observe whether all required field errors appear at once.</li>
+                  <li>
+                    Observe whether all required field errors appear at once.
+                  </li>
                   <li>Check whether focus moves to the first error field.</li>
-                  <li>Confirm error messages are inline and styled consistently.</li>
+                  <li>
+                    Confirm error messages are inline and styled consistently.
+                  </li>
                 </ol>
               </section>
 
               <section className="finding-detail__section">
-                <h2>The Fix</h2>
+                <h2>The fix</h2>
                 <p>
-                  Adding <code>noValidate</code> to the form disables the
-                  native browser alert. Custom JavaScript validation then shows
-                  all required field errors simultaneously, inline, with focus
-                  moved to the first error field. Three ARIA attributes complete
-                  the fix:
+                  Adding <code>noValidate</code> to the form disables the native
+                  browser alert. Custom JavaScript validation then shows all
+                  required field errors simultaneously, inline, with focus moved
+                  to the first error field. Three ARIA attributes complete the
+                  fix:
                 </p>
-                <ul className="finding-detail__skills">
+                <ul className="finding-detail__list">
                   <li>
                     <code>aria-invalid</code> — marks the field as failed
                   </li>
@@ -202,38 +200,38 @@ const CustomFormValidationPage = () => {
               </section>
 
               <section className="finding-detail__section">
-                <h2>WCAG Reference</h2>
-                <ul className="finding-detail__skills">
+                <h2 id="wcag-reference-heading">WCAG reference</h2>
+                <ul
+                  className="finding-detail__list"
+                  role="list"
+                  aria-labelledby="wcag-reference-heading"
+                >
                   <li>
-                    <a
-                      href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      WCAG 3.3.1 — Error Identification (Level A){" "}
-                      <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-                    </a>
+                    <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/error-identification.html">
+                      WCAG 3.3.1 — Error Identification (Level A)
+                    </ExternalLink>
                   </li>
                   <li>
-                    <a
-                      href="https://www.w3.org/WAI/WCAG21/Understanding/error-suggestion.html"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      WCAG 3.3.3 — Error Suggestion (Level AA){" "}
-                      <FaExternalLinkAlt aria-label="opens in new tab" style={{ display: "inline", verticalAlign: "middle", fontSize: "0.75em" }} />
-                    </a>
+                    <ExternalLink href="https://www.w3.org/WAI/WCAG21/Understanding/error-suggestion.html">
+                      WCAG 3.3.3 — Error Suggestion (Level AA)
+                    </ExternalLink>
                   </li>
                 </ul>
               </section>
 
               <section className="finding-detail__section">
-                <h2>Related Skills</h2>
-                <ul className="finding-detail__skills">
-                  <li>Accessibility Testing</li>
-                  <li>Custom JavaScript Validation</li>
-                  <li>ARIA Attributes</li>
-                  <li>Keyboard Navigation</li>
+                <h2 id="related-skills-heading">Related skills</h2>
+                <ul
+                  className="project-tools__list"
+                  role="list"
+                  aria-labelledby="related-skills-heading"
+                >
+                  <li className="project-tools__item">Accessibility Testing</li>
+                  <li className="project-tools__item">
+                    Custom JavaScript Validation
+                  </li>
+                  <li className="project-tools__item">ARIA Attributes</li>
+                  <li className="project-tools__item">Keyboard Navigation</li>
                 </ul>
               </section>
             </div>
@@ -241,7 +239,7 @@ const CustomFormValidationPage = () => {
 
           <Transcript transcript={transcriptContent} />
         </article>
-      </main>
+      </div>
     </Layout>
   )
 }
@@ -250,7 +248,7 @@ export default CustomFormValidationPage
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Custom Form Validation — Accessibility Finding"
+    title="Custom Form Validation"
     description="Native browser validation fires one alert at a time and breaks focus management. This review shows how custom JavaScript validation fixes the experience for keyboard users."
     pathname={location?.pathname}
   />

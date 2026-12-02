@@ -4,6 +4,7 @@ import { navigate } from "gatsby"
 import Layout from "../components/Layout"
 import OutdoorImages from "../components/OutdoorImages"
 import SEOmeta from "../components/SEOmeta"
+import ExternalLink from "../components/ExternalLink"
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -20,8 +21,14 @@ const ContactForm = () => {
     message: "",
   })
 
-  // Prevents double-submission while the fetch is in flight.
+  // True while the fetch is in flight; drives the button and status text.
   const [isSubmitting, setIsSubmitting] = useState(false)
+  // Prevents double-submission. A ref changes immediately, so it also catches
+  // a second submit that arrives before React has re-rendered.
+  const isSendingRef = useRef(false)
+
+  // True after a send fails, until the next submit.
+  const [sendFailed, setSendFailed] = useState(false)
 
   // Refs let us programmatically move focus to the first invalid field
   // so keyboard and screen reader users land exactly where the problem is.
@@ -58,12 +65,19 @@ const ContactForm = () => {
   // ------------------------------------------------------------------
   // handleSubmit()
   // 1. Prevents the browser default (page reload).
+  //    Ignores the submit if a send is already in progress.
   // 2. Runs validation — if there are errors, shows them and
   //    moves focus to the first invalid field. Stops here.
   // 3. If valid, posts to Formspree and redirects on success.
+  //    On failure, shows an error and keeps the form contents.
   // ------------------------------------------------------------------
   const handleSubmit = async e => {
     e.preventDefault()
+
+    if (isSendingRef.current) return
+
+    // Removing the old message means a repeat failure is announced again.
+    setSendFailed(false)
 
     const validationErrors = validate(formData)
     const hasErrors = Object.values(validationErrors).some(msg => msg !== "")
@@ -80,6 +94,7 @@ const ContactForm = () => {
       return
     }
 
+    isSendingRef.current = true
     setIsSubmitting(true)
 
     try {
@@ -93,10 +108,13 @@ const ContactForm = () => {
         navigate("/thankyou")
       } else {
         console.error("Form submission failed:", response)
+        setSendFailed(true)
       }
     } catch (error) {
       console.error("Form submission error:", error)
+      setSendFailed(true)
     } finally {
+      isSendingRef.current = false
       setIsSubmitting(false)
     }
   }
@@ -118,7 +136,7 @@ const ContactForm = () => {
 
   return (
     <Layout>
-      <main className="page">
+      <div className="page">
         <section className="contact-page">
           <article className="contact-info">
             <h1>Want to get in touch?</h1>
@@ -130,6 +148,10 @@ const ContactForm = () => {
           </article>
 
           <article>
+            {/* Plain-text note instead of asterisks: every field is required,
+                so there is nothing to tell apart (WCAG 3.3.2). Each field also
+                has required and aria-required, so screen readers announce it. */}
+            <p>All fields are required.</p>
             {/*
               noValidate turns off the browser's built-in validation popups.
               We handle all validation ourselves so the experience is
@@ -143,13 +165,14 @@ const ContactForm = () => {
               {/* ---- Name ---- */}
               <div className="form-row">
                 <label htmlFor="name">
-                  your name<sup aria-hidden="true">*</sup>
+                  your name
                 </label>
                 <input
                   ref={nameRef}
                   type="text"
                   name="name"
                   id="name"
+                  autoComplete="name"
                   placeholder="Your Name"
                   value={formData.name}
                   onChange={handleChange}
@@ -172,13 +195,14 @@ const ContactForm = () => {
               {/* ---- Email ---- */}
               <div className="form-row">
                 <label htmlFor="email">
-                  your email<sup aria-hidden="true">*</sup>
+                  your email
                 </label>
                 <input
                   ref={emailRef}
                   type="email"
                   name="email"
                   id="email"
+                  autoComplete="email"
                   placeholder="Your Email"
                   value={formData.email}
                   onChange={handleChange}
@@ -197,7 +221,7 @@ const ContactForm = () => {
               {/* ---- Message ---- */}
               <div className="form-row">
                 <label htmlFor="message">
-                  your message<sup aria-hidden="true">*</sup>
+                  your message
                 </label>
                 <textarea
                   ref={messageRef}
@@ -218,14 +242,38 @@ const ContactForm = () => {
                 )}
               </div>
 
+              {/* The alert wrapper is always on the page; the message is added
+                  inside it, so screen readers announce it reliably. */}
+              <div role="alert">
+                {sendFailed && (
+                  <p className="form-send-error">
+                    Your message didn't send. Please try again, or reach me on{" "}
+                    <ExternalLink href="https://www.linkedin.com/in/shaun-vine-71683832/">
+                      LinkedIn
+                    </ExternalLink>
+                    .
+                  </p>
+                )}
+              </div>
+
+              {/* aria-disabled rather than disabled, so keyboard focus stays on
+                  the button while sending. handleSubmit ignores repeats. */}
               <button
                 type="submit"
                 className="btn block"
-                aria-label="Send message"
-                disabled={isSubmitting}
+                aria-disabled={isSubmitting ? "true" : undefined}
               >
                 {isSubmitting ? "Sending…" : "Send"}
               </button>
+
+              {/*
+                Screen readers only announce changes inside a live region that
+                is already on the page, so this stays rendered and only its
+                text changes. The button shows the same status visually.
+              */}
+              <p role="status" className="visually-hidden">
+                {isSubmitting ? "Sending…" : ""}
+              </p>
             </form>
           </article>
         </section>
@@ -233,7 +281,7 @@ const ContactForm = () => {
         <section>
           <OutdoorImages />
         </section>
-      </main>
+      </div>
     </Layout>
   )
 }
@@ -242,8 +290,8 @@ export default ContactForm
 
 export const Head = ({ location }) => (
   <SEOmeta
-    title="Contact Form"
-    description="Contact Shaun Vine for Manual QA Testing, accessibility audits, or CMS support."
+    title="Contact"
+    description="Contact Shaun Vine for manual QA testing, accessibility testing, or CMS support."
     image="/images/shaun-vine-portfolio.jpg"
     pathname={location?.pathname}
     includeJsonLd={false}

@@ -49,7 +49,11 @@ const AllProjects = ({ location }) => {
         onSelect={handleSelect}
       />
       <section key={selectedTag ?? "all"} aria-label="Projects" className="projects-section">
-        <ProjectList projects={filteredProjects} selectedTag={selectedTag} />
+        <ProjectList
+          projects={filteredProjects}
+          selectedTag={selectedTag}
+          className="projects-list--work"
+        />
       </section>
     </div>
   )

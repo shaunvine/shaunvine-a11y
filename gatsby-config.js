@@ -6,7 +6,7 @@ require("dotenv").config({
     siteMetadata: {
       title: "Creative Technologist | Shaun Vine",
       siteDescription:
-        "Creative Technologist specializing in accessibility, manual QA, CMS implementation, and web design. Helping teams ship better digital experiences.",
+        "Creative Technologist specializing in manual QA with an accessibility focus, CMS support, and AI-assisted workflows. Practical, detail-oriented, remote-friendly.",
       author: "Shaun Vine",
       siteUrl: "https://shaunvine.com",
       // NEW: used by SEOmeta.js when a page doesn't pass an image prop
@@ -16,12 +16,14 @@ require("dotenv").config({
       {
         resolve: "gatsby-plugin-webpack-bundle-analyser-v2",
         options: {
+          // Only "npm run analyze" sets ANALYZE, so normal and Netlify builds
+          // don't publish report.html.
+          disable: process.env.ANALYZE !== "true",
           analyzerMode: "static",
           reportFilename: "report.html",
           openAnalyzer: false,
         },
       },
-      `gatsby-plugin-styled-components`,
       `gatsby-plugin-image`,
       `gatsby-plugin-sharp`,
       `gatsby-transformer-sharp`,
@@ -54,6 +56,14 @@ require("dotenv").config({
               : "cdn.contentful.com",
         },
       },
-      `gatsby-plugin-sitemap`,
+      {
+        resolve: `gatsby-plugin-sitemap`,
+        options: {
+          // The blog is for friends and family: keep it out of the sitemap.
+          // Matching uses minimatch globs, so "/blog/*" covers every post.
+          // The thank-you page is only reached by sending the Contact form.
+          excludes: [`/blog`, `/blog/*`, `/thankyou`],
+        },
+      },
     ],
   })
