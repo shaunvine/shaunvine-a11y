@@ -1416,8 +1416,14 @@ svg.logo {
   color: var(--color-terracotta);
 }
 
-/* Size, the vw cap and the dots come from the shared .section-title rule. */
+/* Dots come from the shared .section-title rule. The size is a clamp: 1.95rem
+   (31.2px) at desktop as before, shrinking with the viewport (8vw) on narrow
+   screens, with rem min and max so it still grows with the user's text size
+   (WCAG 1.4.4). anywhere is the safety net so a word that still doesn't fit
+   wraps instead of overflowing (WCAG 1.4.10). */
 .finding-detail__title {
+  font-size: clamp(1.25rem, 8vw, 1.95rem);
+  overflow-wrap: anywhere;
   color: var(--hero-h1-color); /* ink on cream is 13.32:1 */
   margin-bottom: 1rem;
 }
@@ -3099,8 +3105,13 @@ a.react {
 
 .project-info h1 {
   /* The title is the page's h1 for screen readers, but keeps the h2 size
-     so the page looks the same as before. */
-  font-size: var(--font-size-h2);
+     so the page looks the same as before: 30px max, as at desktop. The rem
+     min and max grow with the user's text size (WCAG 1.4.4); the vw part in
+     the middle shrinks the title on narrow screens. */
+  font-size: clamp(1.125rem, 2.75vw + 0.5rem, 1.875rem);
+  /* Safety net: a word that still doesn't fit (a long name at 200% text on a
+     320px screen) wraps instead of overflowing the card (WCAG 1.4.10). */
+  overflow-wrap: anywhere;
   color: var(--site-text-dark);
   margin-bottom: 1rem;
 }
@@ -3800,10 +3811,13 @@ ul.pricing-service-includes-list {
   margin: 0;
   font-family: var(--headingFont);
   font-weight: 800;
-  font-size: clamp(2rem, 5vw + 0.5rem, 3.5rem);
+  /* 3.5rem max as before; the 1.5rem min is lower than the old 2rem so the
+     title shrinks on narrow screens, but rem keeps it growing with text size
+     (WCAG 1.4.4). */
+  font-size: clamp(1.5rem, 5vw + 0.5rem, 3.5rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
-  overflow-wrap: break-word; /* a long word can never push the page wider */
+  overflow-wrap: anywhere; /* a long word wraps rather than widen the page */
 }
 
 /* Muted on cream is 7.91:1 */
